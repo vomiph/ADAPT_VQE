@@ -1,0 +1,36 @@
+{
+    "BOND_LENGTH": {
+        "r_ini": 0.4,
+        "r_final": 3.0
+    },
+    "STEP": {
+        "step": 0.05
+    },
+    "THRESHOLD": {
+        "theta_thresh": 0.00001,
+        "adapt_thresh": 0.0001
+    },
+    "ADAPT_MAXITER": {
+        "maxiter": 200
+    },
+    "BASIS": {
+        "basis": "ccpvdz"
+    },
+    "MOLECULE": {
+        "molecule": "N2",
+        "spin": 0
+    },
+    "NUM_of_ORBITALS": {
+        "n_orbital": 6
+    },
+    "OPENSHELL": {
+        "openshell": false
+    },
+    "PYSCF": {
+        "initial_pyscf_dm": "sad"
+    },
+
+    "ORBITAL": {
+        "orbital": "hf"
+    }
+}

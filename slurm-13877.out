@@ -1,0 +1,1 @@
+slurmstepd: error: execve(): bad interpreter(/bin/bash#SBATCH --job-name=H6R_FCI_last    ### Job name#SBATCH --output=/data/vmphuoc/VQE/H6/H6R_FCI_ccpvdz_04and30_output.out          ### Standard output file#SBATCH --output=/data/vmphuoc/VQE/H6/H6R_FCI_ccpvdz_04_error.err             ### Standa): No such file or directory

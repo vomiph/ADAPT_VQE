@@ -1,0 +1,247 @@
+import warnings
+import numpy as np
+import math
+import random
+import openfermion 
+from openfermion import *
+import pyscf
+from pyscf import lib
+from pyscf import gto, scf, mcscf, fci, ao2mo, lo, cc
+from pyscf.cc import ccsd
+from pyscf.tools import molden
+from pyscf.mp import UOBMP2_faster, UOBMP2_downfold, OBMP2_faster, obmp2_faster
+from pyscf.fci import direct_uhf, direct_spin1, sci_uhf
+import scipy
+import scipy.linalg
+import vqe_methods 
+import operator_pools_pauli
+import pyscf_helper 
+from tVQE import *
+import os
+import json
+import time
+import sys
+import minor_helper as minor
+sys.path.append('/home/vmphuoc/VQE')
+
+INPUTFILE = 'ADAPT_INPUT.json'
+
+def load_parameters(inputfile):
+    if not os.path.exists(inputfile):
+        print(f"ERROR: Cannot find input file: {inputfile}")
+        return None
+    try:
+        print(f"Taking data from {inputfile}")
+        with open(inputfile, 'r') as f:
+            data = json.load(f)
+        params = {}
+        params.update(data.get("BOND_LENGTH", {}))
+        params.update(data.get("STEP", {}))
+        params.update(data.get("THRESHOLD", {}))
+        params.update(data.get("ADAPT_MAXITER", {}))
+        params.update(data.get("BASIS", {}))
+        params.update(data.get("MOLECULE", {}))
+        params.update(data.get("OPENSHELL", {}))
+        params.update(data.get("NUM_of_ORBITALS", {}))
+        params.update(data.get("PYSCF", {}))
+        return params
+        
+    except json.JSONDecodeError:
+        print(f"ERROR: Invalid input file. Please check file: {inputfile}.")
+        return None
+    except Exception as e:
+        print(f"ERROR when reading inout file {inputfile}: {e}")
+        return None
+
+params = load_parameters(INPUTFILE)
+        
+r_final = params['r_final']
+r_ini = params['r_ini']
+step = params['step']
+theta_thresh = params['theta_thresh']
+adapt_thresh = params['adapt_thresh'] 
+adapt_maxiter = params['maxiter']
+basis = params['basis']
+molecule = params['molecule']
+openshell = params['openshell']
+n_orbital = params['n_orbital']
+spin = params['spin']
+ini_pyscf_dm = params['initial_pyscf_dm']
+# Mot so initial guess khac nhu 'atom', 'minao', 'hcore', '1e'...
+# Initial guess mac dinh la 'sad' - superposition of atomic densities
+
+mol = gto.Mole()
+mol.basis = basis
+mol.spin = spin
+
+H6ring = False
+H4lattice = False
+H6lattice = False 
+
+n_atoms, folder_name, H6ring, H4lattice, H6lattice = minor.pick(molecule)
+
+OUTPUTFILE = f'{molecule}_ADAPT_TETRIS_{n_orbital}o_{basis}.txt'
+OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
+
+OUTPUTFILE_TETRIS_DATA = f'Tetris_data_{molecule}_ADAPT_{n_orbital}o_{basis}.txt'
+OUTPUTPATH_TETRIS_DATA = os.path.join(folder_name, OUTPUTFILE_TETRIS_DATA)
+
+OUTPUT_HF = os.path.join(folder_name, f'{molecule}_HFTETRIS_{n_orbital}o_{basis}.txt')
+
+file_out = open(OUTPUTPATH_TETRIS_DATA, 'w')
+
+with open(OUTPUTPATH, "a") as f:
+  f.write('\n')
+with open(OUTPUT_HF, "a") as f:
+  f.write('\n')
+  
+num_points = int(round((r_final - r_ini) / step)) + 1
+r_array = np.linspace(r_ini, r_final, num_points)
+
+
+  
+for r in r_array:
+  start = time.time()
+  if H6ring:
+    mol.atom = [['H', (0, r*np.cos(k*2*np.pi/6), r*np.sin(k*2*np.pi/6))] for k in range(n_atoms)]
+  elif H4lattice:
+    mol.atom = [['H', (0.0, 0.0, 0.0)], ['H', (0.0, r, 0.0)], ['H', (r, 0.0, 0.0)], ['H', (r, r, 0.0)]]
+  elif H6lattice:
+    mol.atom = [['H', (0.0, 0.0, 0.0)], ['H', (0.0, r, 0.0)], ['H', (0, 2*r, 0.0)], ['H', (r, 0.0, 0.0)], ['H', (r, r, 0.0)], ['H', (r, 2*r, 0.0)]]
+  else:
+    mol.atom = [['H', (0.0, 0.0, i * r)] for i in range(n_atoms)]
+  
+  mol.build()
+  n_act = [n_orbital, n_orbital]    # Closed shell -> spin a = spin b
+  nocc_inact = [0, 0]               
+  num_particles = [n_atoms//2, n_atoms - n_atoms//2]
+  caslist_a = list(range(nocc_inact[0]+1,n_act[0]+nocc_inact[0]+1))    
+  caslist_b = caslist_a
+  
+  print(f'CASLIST_a: {caslist_a} \n CASLIST_b: {caslist_b}')
+  
+  #nact = [len(caslist_a), len(caslist_b)]
+  
+  active_space = (np.array(caslist_a) - 1).tolist()
+  num_orbitals = len(active_space)
+  
+  caslist = [caslist_a, caslist_b]
+  
+  print('NUMBER OF ACTIVE ORBITALS: ' + str(num_orbitals))
+  
+  if openshell:
+    myscf = scf.UHF(mol)
+    myscf.init_guess = ini_pyscf_dm
+    myscf.kernel()
+  else:
+    myscf = scf.RHF(mol)
+    myscf.init_guess = ini_pyscf_dm
+    myscf.kernel()
+  
+  n_electrons = int(sum(myscf.mo_occ[active_space]))
+  print('n_electrons = {n_electrons}')
+  
+  num_elec_a = (n_electrons + mol.spin) // 2 
+  num_elec_b = (n_electrons - mol.spin) // 2 
+  
+  nelec = (num_elec_a, num_elec_b)
+  
+  print('num_elec_a: '+str(num_elec_a))
+  print('num_elec_b: '+str(num_elec_b))
+  
+  nalpha, nbeta = num_particles
+  norb = n_act[0]
+  
+  #cisolver = fci.FCI(mol, myscf.mo_coeff)
+  #efci, fcivec = cisolver.kernel()
+  #print("PYSCF: FCI energy: %12.8f" %(efci))
+  
+  #==============================RHF/UHF + CASCI==============================
+  
+  if openshell:
+    myuhf = scf.UHF(mol).run()
+    cas = mcscf.CASCI(myuhf, n_act[0], nelec)
+  else:
+    myrhf = scf.RHF(mol).run()
+    cas = mcscf.CASCI(myrhf, n_act[0], nelec)
+  
+  
+  Cact = cas.sort_mo(active_space, base=0)
+  
+  h1a, ene_in_act = cas.get_h1cas(Cact)
+  h2aa = ao2mo.restore(1, cas.get_h2cas(Cact), n_act[0])
+  
+  
+  print(f'h1a.shape: {h1a.shape} \n h2aa.shape: {h2aa.shape}')
+  
+  #==============================ADAPT-VQE==============================
+  
+  if openshell:
+    mf = scf.UHF(mol).run()
+  else:
+    mf = scf.RHF(mol).run()
+    
+  S = mf.get_ovlp()
+  
+  sq_ham = pyscf_helper.SQ_Hamiltonian()
+  sq_ham.init(h1a, h2aa, Cact, S)
+  #print(f'h2aa: {h2aa.shape()}')
+  hf_ene = ene_in_act + sq_ham.energy_of_determinant(range(nelec[0]),range(nelec[1]))
+  print("HF Energy (CASCI): %12.8f" %hf_ene)
+  
+  fermi_ham  = sq_ham.export_FermionOperator()
+  hamiltonian = openfermion.get_sparse_operator(fermi_ham)
+  #print(f"fermi_ham: {fermi_ham}")
+  #print(f"HAMILTONIAN: {hamiltonian}")
+  
+  s2 = vqe_methods.Make_S2(norb)
+  
+  occupied_list = []
+  for i in range(num_elec_a):
+      occupied_list.append(i*2)
+  for i in range(num_elec_b):
+      occupied_list.append(i*2+1)
+   
+  print(" Build reference state with %4i alpha and %4i beta electrons" %(num_elec_a,num_elec_b), occupied_list)
+  
+  reference_ket = scipy.sparse.csc_matrix(openfermion.jw_configuration_state(occupied_list, 2*norb)).transpose()
+  print(f'REF KET: {reference_ket}')
+  
+  [e,v] = scipy.sparse.linalg.eigsh(hamiltonian.real,1,which='SA',v0=reference_ket.todense())
+  
+      
+  for ei in range(len(e)):
+      S2 = v[:,ei].conj().T.dot(s2.dot(v[:,ei]))
+      print(" State %4i: %12.8f au  <S2>: %12.8f" %(ei,e[ei]+ene_in_act,S2))
+  
+      
+  fermi_ham += FermionOperator((),ene_in_act)
+  '''
+  hamil = openfermion.get_sparse_operator(fermi_ham) 
+  with open('fermi_ham.txt', 'a') as f:
+    f.write(str(hamil))
+  '''
+  pyscf.tools.molden.from_mo(mol, "full.molden", sq_ham.C)
+  
+  pool = operator_pools_pauli.Pauli_QEB()
+  pool.init(norb, num_elec_a, num_elec_b, norb - num_elec_a, norb - num_elec_b)
+  
+  adapt_conver= 'var'
+  random.seed(10)
+  [e,v,params] = vqe_methods.adapt_vqe_tetris(fermi_ham, pool, reference_ket, file_out, True, adapt_conver, adapt_thresh, 
+                                      theta_thresh, adapt_maxiter,
+                                      psi4_filename   = "psi4_%12.12f"%random.random())
+  
+  print("Final ADAPT-VQE energy: %12.15f" %e)
+  print("<S^2> of final state  : %12.8f" %(v.conj().T.dot(s2.dot(v))[0,0].real))
+  
+  end = time.time()
+  elapsed_time = end - start
+  
+  with open(OUTPUTPATH, "a") as f:
+    f.write(f"{r:>4.2f} {e:>10.8f} {adapt_thresh:>8.4f} {theta_thresh:>8.4f} time: {elapsed_time:>10.4f} \n")
+  with open(OUTPUT_HF, "a") as f:
+    f.write(f"{r:>4.2f} {hf_ene:>10.6f}\n")
+   
+with open(OUTPUTPATH, "a") as f:
+  f.write('\n ------------------------------ \n')

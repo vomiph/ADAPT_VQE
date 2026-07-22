@@ -1,0 +1,2 @@
+# n_iter -- energy -- index_op -- n_func -- n_jaco 
+0 	  -1.12918139 	 [2] 	 3 	 3 
