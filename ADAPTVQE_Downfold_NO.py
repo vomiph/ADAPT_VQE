@@ -5,19 +5,14 @@ import random
 import openfermion 
 from openfermion import *
 import pyscf
-from pyscf import lib
 from pyscf import gto, scf, mcscf, fci, ao2mo, lo, cc
-from pyscf.cc import ccsd
-from pyscf.tools import molden
-
 import sys 
 sys.path.append('/home/vmphuoc/pyCMF/src/')
+sys.path.append('/home/vmphuoc/VQE')
 from pycmf.OBMP import OBMP2
 from pycmf.OBDF import OBMP2_downfold
 import obdf_no_pycmf 
-
 import scipy
-import scipy.linalg
 import vqe_methods
 import operator_pools
 import time
@@ -25,10 +20,7 @@ import pyscf_helper
 from tVQE import *
 import os
 import json
-
 import minor_helper as minor
-import psutil
-sys.path.append('/home/vmphuoc/VQE')
 
 INPUTFILE = 'ADAPT_INPUT.json'
 
@@ -61,29 +53,33 @@ def load_parameters(inputfile):
         return None
         
 params = load_parameters(INPUTFILE)
-        
-r_final = params['r_final']
-r_ini = params['r_ini']
-step = params['step']
-theta_thresh = params['theta_thresh']
-adapt_thresh = params['adapt_thresh']
-param_thresh = params['param_thresh'] 
-adapt_maxiter = params['maxiter']
-basis = params['basis']
-molecule = params['molecule']
-openshell = params['openshell']
-n_orbital = params['n_orbital']
-spin = params['spin']
-ini_pyscf_dm = params['initial_pyscf_dm']
-orbital = params['orbital']
-gtol = params['gtol']
-ftol = params['ftol']
-xtol = params['xtol']
+
+def get_params(params):
+  r_final = params['r_final']
+  r_ini = params['r_ini']
+  step = params['step']
+  theta_thresh = params['theta_thresh']
+  adapt_thresh = params['adapt_thresh']
+  param_thresh = params['param_thresh'] 
+  adapt_maxiter = params['maxiter']
+  basis = params['basis']
+  molecule = params['molecule']
+  openshell = params['openshell']
+  n_orbital = params['n_orbital']
+  spin = params['spin']
+  ini_pyscf_dm = params['initial_pyscf_dm']
+  orbital = params['orbital']
+  gtol = params['gtol']
+  ftol = params['ftol']
+  xtol = params['xtol']
+  return r_final, r_ini, step, theta_thresh, param_thresh, adapt_maxiter, basis, molecule, openshell, n_orbital, spin, ini_pyscf_dm, orbital, gtol, ftol, xtol
+
+r_final, r_ini, step, adapt_thresh, param_thresh, adapt_maxiter, basis, molecule, openshell, n_orbital, spin, ini_pyscf_dm, orbital, gtol, ftol, xtol = get_params(params)
 
 mol = gto.Mole()
 mol.basis = basis
 mol.spin = spin
-mol.max_memory=10000
+mol.max_memory = 10000
 print("mol.max_memory =", mol.max_memory)
 
 H2 = False
