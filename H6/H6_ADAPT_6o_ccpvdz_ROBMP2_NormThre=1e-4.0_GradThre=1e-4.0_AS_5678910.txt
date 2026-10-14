@@ -1,0 +1,4 @@
+
+1.60 -3.0883416963267760 HF_ene: -2.9581795606495884 total_runtime:    4898.00 gradcal_time:      26.33 optimize_time:    4665.98  100 ADAPT_threshold: 0.00010000 Theta_threshold: 0.00010000 
+
+ ------------------------------ 

@@ -1,0 +1,72 @@
+0.40 -97.4489085349638913 runtime:    1582.69   19 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.45 -100.6654032459934314 runtime:    1015.93   20 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.50 -103.0457573499575687 runtime:    2234.66   25 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.55 -104.7910203942455638 runtime:    4246.86   28 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.60 -106.0556866638509490 runtime:    6796.56   33 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.65 -106.9662833140221920 runtime:    4143.54   28 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.05 -108.9564179676134472 runtime:     740.06   15 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.10 -108.9576178853769335 runtime:     762.85   15 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.70 -107.6230602646622572 runtime:    4608.67   29 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.15 -108.9433627729089977 runtime:     706.11   15 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.20 -108.9184124014287676 runtime:     733.17   15 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.25 -108.8927241183248356 runtime:     898.46   16 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.30 -108.8571243754336848 runtime:     879.84   16 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.75 -108.0893725048995293 runtime:    3658.18   29 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.35 -108.8200173669670221 runtime:    2480.12   25 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.40 -108.7798004938918552 runtime:     984.27   17 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.45 -108.7404209697093336 runtime:     999.59   17 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.80 -108.4168032789304448 runtime:    4151.69   30 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.50 -108.7016538147609026 runtime:     942.92   17 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.85 -108.6420393381516334 runtime:    4259.60   30 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.90 -108.7916897806681931 runtime:    3636.29   29 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.95 -108.8804535181398734 runtime:     668.42   15 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.00 -108.9334748705356901 runtime:     539.95   15 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.55 -108.6640930480988061 runtime:     205.71   17 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.60 -108.6280956284439014 runtime:     223.15   17 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.65 -108.5938534308831294 runtime:     224.91   17 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.70 -108.5614553959588306 runtime:     222.33   17 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.05 -108.3806556878220988 runtime:     784.71   28 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.75 -108.5309248585949433 runtime:     267.35   18 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.80 -108.5022390992493513 runtime:     301.43   18 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.10 -108.3617848339116705 runtime:     613.20   28 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.85 -108.4753504214903046 runtime:     321.54   18 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.15 -108.3442571965962884 runtime:     527.77   26 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.90 -108.4460925833117955 runtime:     563.41   28 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.95 -108.4227211668669497 runtime:     431.13   27 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.55 -108.2687240848308079 runtime:    2658.17   39 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.20 -108.3280624871430291 runtime:     751.41   28 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.60 -108.2791839980526731 runtime:     417.80   16 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.00 -108.4009390035681690 runtime:     536.30   28 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+
+ ------------------------------ 
+
+2.65 -108.2785022042474594 runtime:     353.95   16 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.25 -108.3133613102441188 runtime:     855.94   30 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.55 -108.6640930480988771 runtime:     343.43   17 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.70 -108.2775915245714771 runtime:     343.73   16 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.75 -108.2765165547172330 runtime:     268.48   16 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.60 -108.6280956284440293 runtime:     342.33   17 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.30 -108.3005292556817949 runtime:     631.67   26 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.80 -108.2753254072590892 runtime:     289.96   16 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.65 -108.5938534308830867 runtime:     335.20   17 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.85 -108.2740549905225720 runtime:     291.92   16 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.70 -108.5614553959587880 runtime:     339.88   17 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.35 -108.2894425304946537 runtime:     618.07   25 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.90 -108.2727341520359658 runtime:     281.14   16 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.75 -108.5309248585949291 runtime:     402.84   18 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.95 -108.2713859228380784 runtime:     282.75   16 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.80 -108.5022390992492944 runtime:     425.06   18 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.85 -108.4753504214903757 runtime:     427.65   18 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+3.00 -108.2659169135923634 runtime:    1300.85   33 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+
+ ------------------------------ 
+2.40 -108.2799243245724909 runtime:    1715.80   36 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.90 -108.4460925779109601 runtime:     610.41   27 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.95 -108.4227211771392234 runtime:     568.26   26 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.00 -108.4009390230982603 runtime:     485.00   24 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+
+ ------------------------------ 
+2.45 -108.2707906001707130 runtime:    2211.41   41 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.50 -108.2697114412108448 runtime:    4737.85   44 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+
+ ------------------------------ 

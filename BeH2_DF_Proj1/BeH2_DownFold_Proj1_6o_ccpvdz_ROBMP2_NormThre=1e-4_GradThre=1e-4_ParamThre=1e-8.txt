@@ -1,0 +1,12 @@
+
+
+
+
+
+
+2.25 -15.6492603643433768 HF_ene: -15.6304947527931652 total_runtime:    2297.20 gradcal_time:      51.58 optimize_time:    1811.91  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+ ------------------------------ 
+2.25 -15.6492603445316565 HF_ene: -15.6304947527931724 total_runtime:    2297.37 gradcal_time:      52.42 optimize_time:    1810.38  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+ ------------------------------ 

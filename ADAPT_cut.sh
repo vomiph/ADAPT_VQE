@@ -1,21 +1,21 @@
 #!/bin/bash
 
-#SBATCH --job-name=H6_ADAPTCUT_6o_ccpvdz  ### Job name
-#SBATCH --output=/data/vmphuoc/VQE/H6/H6_ADAPTCUT_6o_27_30_output.out          ### Standard output file
-#SBATCH --output=/data/vmphuoc/VQE/H6/H6_ADAPTCUT_6o_27_30_error.err             ### Standard error file
+#SBATCH --job-name=LiHCUT-4-5-8_155_20  ### Job name
+#SBATCH --output=/data/vmphuoc/VQE/LiH_CUT/Elimination_LiH_r155_20_norm1e-4_grad1e-5_param1e-8_output.out          ### Standard output file
+#SBATCH --output=/data/vmphuoc/VQE/LiH_CUT/Elimination_LiH_r155_20_norm1e-4_grad1e-5_param1e-8_error.err             ### Standard error file
 #SBATCH --partition=normal             ### queue
 #SBATCH --nodes=1                     ### Number of nodes
 #SBATCH --ntasks=1                    ### Number of tasks per node
-#SBATCH --cpus-per-task=10            ### Number of CPU cores per task
+#SBATCH --cpus-per-task=4            ### Number of CPU cores per task
 #SBATCH --mem-per-cpu=5000
 
 start=$(date +%s)
 # input-file/code trong du?ng d?n /home
 INPUT_FILE="/home/vmphuoc/VQE/ADAPT_main_cut.py"
 # Ghi output tr?c ti?p ra /data
-OUTPUT_DIR="/data/vmphuoc/VQE/H6/$SLURM_JOB_ID"
+OUTPUT_DIR="/data/vmphuoc/VQE/LiH_CUT/$SLURM_JOB_ID"
 mkdir -p $OUTPUT_DIR
-OUTPUT_FILE="$OUTPUT_DIR/H6_ADAPTCUT_6o_27_30_result.txt"
+OUTPUT_FILE="$OUTPUT_DIR/Elimination_LiH_r155_20_norm1e-4_grad1e-5_param1e-8_result.txt"
 
 # ====================================================================#
 # LUU Ý: 2 DÒNG COMMAND NÀY LÀ B?T BU?C PH?I CÓ TRONG FILE SUBMIT JOB
@@ -26,8 +26,8 @@ export TMPDIR="$JOB_SCRATCH_PATH"
 
 #Load các Module nhu bình thu?ng
 
-module load python3.9
-source ~/venvs3.9/bin/activate
+module load python3.10
+source ~/venvs3.10/bin/activate
 
 export PYTHONPATH="$PYTHONPATH":/share/installs/pyCMF
 export OMP_NUM_THREADS=6

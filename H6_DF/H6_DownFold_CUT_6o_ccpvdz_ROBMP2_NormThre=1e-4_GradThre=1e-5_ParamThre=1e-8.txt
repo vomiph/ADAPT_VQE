@@ -1,0 +1,24 @@
+
+1.50 -3.1652359612276246  HF_ene: -3.0683703937949023 total_runtime:   50413.67 gradcal_time:      24.74 optimize_time:   50212.52  100 ADAPT_threshold: 0.00010000 Optimizer_threshold: 0.00001000 Param_threshold: 0.000000010000 
+
+1.55 -3.1457970500937384  HF_ene: -3.0411795385307854 total_runtime:   39662.30 gradcal_time:      24.44 optimize_time:   39475.20  100 ADAPT_threshold: 0.00010000 Optimizer_threshold: 0.00001000 Param_threshold: 0.000000010000 
+
+1.60 -3.1280654772812126  HF_ene: -3.0144794748849919 total_runtime:   39121.20 gradcal_time:      24.54 optimize_time:   38937.22  100 ADAPT_threshold: 0.00010000 Optimizer_threshold: 0.00001000 Param_threshold: 0.000000010000 
+
+1.65 -3.1137769697093689  HF_ene: -2.9883500312158069 total_runtime:   34391.59 gradcal_time:      24.75 optimize_time:   34192.66  100 ADAPT_threshold: 0.00010000 Optimizer_threshold: 0.00001000 Param_threshold: 0.000000010000 
+
+1.70 -3.0967106247649325  HF_ene: -2.9628505589291647 total_runtime:   29758.35 gradcal_time:      24.00 optimize_time:   29578.84  100 ADAPT_threshold: 0.00010000 Optimizer_threshold: 0.00001000 Param_threshold: 0.000000010000 
+
+1.75 -3.0838095577313807  HF_ene: -2.9380243707276685 total_runtime:   40174.34 gradcal_time:      24.05 optimize_time:   39972.65  100 ADAPT_threshold: 0.00010000 Optimizer_threshold: 0.00001000 Param_threshold: 0.000000010000 
+
+1.80 -3.0697773420232655  HF_ene: -2.9139020186819522 total_runtime:   34667.51 gradcal_time:      24.32 optimize_time:   34472.15  100 ADAPT_threshold: 0.00010000 Optimizer_threshold: 0.00001000 Param_threshold: 0.000000010000 
+
+1.85 -3.0537730489905375  HF_ene: -2.8905039557835992 total_runtime:   30212.36 gradcal_time:      24.16 optimize_time:   30027.67  100 ADAPT_threshold: 0.00010000 Optimizer_threshold: 0.00001000 Param_threshold: 0.000000010000 
+
+1.90 -3.0453014489115464  HF_ene: -2.8678425169963209 total_runtime:   33759.57 gradcal_time:      24.85 optimize_time:   33556.26  100 ADAPT_threshold: 0.00010000 Optimizer_threshold: 0.00001000 Param_threshold: 0.000000010000 
+
+1.95 -3.0326216256143383  HF_ene: -2.8459236091490525 total_runtime:   26183.74 gradcal_time:      24.76 optimize_time:   25983.05  100 ADAPT_threshold: 0.00010000 Optimizer_threshold: 0.00001000 Param_threshold: 0.000000010000 
+
+2.00 -3.0219634877926680  HF_ene: -2.8247480122635609 total_runtime:   45294.62 gradcal_time:      24.75 optimize_time:   45100.74  100 ADAPT_threshold: 0.00010000 Optimizer_threshold: 0.00001000 Param_threshold: 0.000000010000 
+
+ ------------------------------ 

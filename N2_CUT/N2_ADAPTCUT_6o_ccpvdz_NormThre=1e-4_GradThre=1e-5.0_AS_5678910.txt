@@ -1,0 +1,5 @@
+
+2.05 -108.7381432548253315 runtime:   44624.96   88 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.10 -108.7361294426105900 runtime:   69615.11  106 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.15 -108.7348624819061484 runtime:  111759.48  110 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+2.20 -108.7341249435489772 runtime:   54922.62   98 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 

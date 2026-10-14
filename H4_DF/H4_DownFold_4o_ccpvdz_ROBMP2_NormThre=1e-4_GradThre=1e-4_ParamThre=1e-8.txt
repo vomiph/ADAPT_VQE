@@ -1,0 +1,6 @@
+
+
+
+3.00 -1.9629994249219267 HF_energy: -1.6923119042834580 total_runtime:     158.68 gradcal_time:       6.86 optimize_time:     122.08  120 ADAPT_threshold: 1e-4 Optimizer_threshold: 1e-4 Param_threshold: 1e-8 
+
+ ------------------------------ 

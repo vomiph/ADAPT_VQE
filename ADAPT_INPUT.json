@@ -1,14 +1,18 @@
 {
     "BOND_LENGTH": {
-        "r_ini": 0.4,
-        "r_final": 3.0
+        "r_ini": 2.1,
+        "r_final": 2.5
     },
     "STEP": {
-        "step": 0.05
+        "step": 0.1
     },
     "THRESHOLD": {
         "theta_thresh": 0.00001,
-        "adapt_thresh": 0.0001
+        "adapt_thresh": 0.0001,
+        "param_thresh": 0.00000001,
+        "gtol": 0.00001,
+        "ftol": 0.000000001,
+        "xtol": 0.00001
     },
     "ADAPT_MAXITER": {
         "maxiter": 200
@@ -17,7 +21,7 @@
         "basis": "ccpvdz"
     },
     "MOLECULE": {
-        "molecule": "N2",
+        "molecule": "H6",
         "spin": 0
     },
     "NUM_of_ORBITALS": {

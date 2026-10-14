@@ -1,0 +1,5 @@
+
+
+5.00 -2.9394501140587548 HF_ene: -2.2861750224371127 total_runtime:   15737.76 gradcal_time:      56.27 optimize_time:   15111.43  200 ADAPT_threshold: 1e-4 Optimizer_threshold: 1e-4 
+
+ ------------------------------ 

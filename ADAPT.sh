@@ -1,21 +1,21 @@
 #!/bin/bash
 
-#SBATCH --job-name=H4_4o_ADAPT_check  ### Job name
-#SBATCH --output=/data/vmphuoc/VQE/H4/ADAPT_H4_4o_ccpvdz_04_10_output.out          ### Standard output file
-#SBATCH --output=/data/vmphuoc/VQE/H4/ADAPT_H4_4o_ccpvdz_04_10_error.err             ### Standard error file
+#SBATCH --job-name=H6hf_grad-5_r26  ### Job name
+#SBATCH --output=/data/vmphuoc/VQE/H6/ADAPT_H6_HF_r26_norm1e-4_gtol-5_output.out          ### Standard output file
+#SBATCH --output=/data/vmphuoc/VQE/H6/ADAPT_H6_HF_r26_norm1e-4_gtol-5_error.err             ### Standard error file
 #SBATCH --partition=normal             ### queue
 #SBATCH --nodes=1                     ### Number of nodes
 #SBATCH --ntasks=1                    ### Number of tasks per node
-#SBATCH --cpus-per-task=3            ### Number of CPU cores per task
+#SBATCH --cpus-per-task=4            ### Number of CPU cores per task
 #SBATCH --mem-per-cpu=5000
 
 start=$(date +%s)
 # input-file/code trong đường dẫn /home
 INPUT_FILE="/home/vmphuoc/VQE/ADAPT_main.py"
 # Ghi output trực tiếp ra /data
-OUTPUT_DIR="/data/vmphuoc/VQE/H4/$SLURM_JOB_ID"
+OUTPUT_DIR="/data/vmphuoc/VQE/H6/$SLURM_JOB_ID"
 mkdir -p $OUTPUT_DIR
-OUTPUT_FILE="$OUTPUT_DIR/ADAPT_H4_4o_ccpvdz_04_10_result.txt"
+OUTPUT_FILE="$OUTPUT_DIR/ADAPT_H6_HF_r26_norm1e-4_gtol-5_result.txt"
 
 # ====================================================================#
 # LƯU Ý: 2 DÒNG COMMAND NÀY LÀ BẮT BUỘC PHẢI CÓ TRONG FILE SUBMIT JOB
@@ -30,7 +30,7 @@ module load python3.10
 source ~/venvs3.10/bin/activate
 
 export PYTHONPATH="$PYTHONPATH":/share/installs/pyCMF
-export OMP_NUM_THREADS=6
+export OMP_NUM_THREADS=3
 
 #Compile/run code
 python $INPUT_FILE > $OUTPUT_FILE

@@ -1,0 +1,5 @@
+
+
+0.50 -2.3810349330184915 HF_ene: -2.3810349330191745 total_runtime:   19815.37 gradcal_time:       0.00 optimize_time:   19814.23  200 mcounts: 911972774 TotalNorm_threshold: 1e-4
+
+ ------------------------------ 

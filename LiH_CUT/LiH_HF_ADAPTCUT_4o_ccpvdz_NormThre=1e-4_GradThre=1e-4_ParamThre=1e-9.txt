@@ -1,0 +1,100 @@
+
+1.55 -7.9830773316573831   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.60 -7.9836422316376678   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.65 -7.9835762925924803   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.70 -7.9829765151081205   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.75 -7.9819256214076351   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.80 -7.9804942769928351   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.85 -7.9787429548993316   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.90 -7.9767234982512871   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.95 -7.9744804284934920   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+2.00 -7.9720520404437103   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+
+
+
+1.55 -7.9830773316573742   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.55 -7.9830773316573813   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+1.55 -7.9830773316573742   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.55 -7.9830773316573813   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+
+1.60 -7.9836422316376661   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.60 -7.9836422316376661   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.60 -7.9836422316376661   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+1.60 -7.9836422316376678   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+
+1.65 -7.9835762925924785   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.65 -7.9835762925924803   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.65 -7.9835762925924767   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+1.65 -7.9835762925924731   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+
+1.70 -7.9829765151081187   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.70 -7.9829765151081169   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.70 -7.9829765151081205   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.70 -7.9829765151081205   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.75 -7.9819256214076315   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.75 -7.9819256214076333   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.75 -7.9819256214076280   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.75 -7.9819256214076315   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.80 -7.9804942769928369   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.80 -7.9804942769928315   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.80 -7.9804942769928351   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.80 -7.9804942769928351   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.85 -7.9787429548993263   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.85 -7.9787429548993298   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.85 -7.9787429548993298   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.85 -7.9787429548993334   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.90 -7.9767234982512871   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.90 -7.9767234982512907   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.90 -7.9767234982512907   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.90 -7.9767234982512907   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.95 -7.9744804284934938   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.95 -7.9744804284934938   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.95 -7.9744804284934956   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+1.95 -7.9744804284934920   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+
+2.00 -7.9720520404437121   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+2.00 -7.9720520404437085   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+2.00 -7.9720520404437103   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 
+2.00 -7.9720520404437156   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100  Param_threshold: 0.000000001000 

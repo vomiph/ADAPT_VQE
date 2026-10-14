@@ -1,0 +1,23 @@
+
+2.60 -2.9625959193296927 HF_ene: -2.6251044421329888 total_runtime:   40317.97 gradcal_time:      52.77 optimize_time:   39392.65  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+2.70 -2.9572129941458716 HF_ene: -2.6005289432459460 total_runtime:   39942.21 gradcal_time:      52.86 optimize_time:   39041.90  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+2.80 -2.9525316382036371 HF_ene: -2.5780532057159529 total_runtime:   46371.63 gradcal_time:      52.51 optimize_time:   45451.30  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+
+2.00 -3.0274213699173069 HF_ene: -2.8247480122635591 total_runtime:   28481.27 gradcal_time:      53.30 optimize_time:   27680.76  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+2.90 -2.9483832208646974 HF_ene: -2.5575284426174267 total_runtime:   63615.88 gradcal_time:      52.83 optimize_time:   62629.68  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+2.10 -3.0106837176250529 HF_ene: -2.7846102751382791 total_runtime:   36869.71 gradcal_time:      52.20 optimize_time:   36023.95  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+3.00 -2.9446260651529896 HF_ene: -2.5388085574549417 total_runtime:   54226.70 gradcal_time:      52.94 optimize_time:   53244.92  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+ ------------------------------ 
+2.20 -2.9969465101711363 HF_ene: -2.7473672298902905 total_runtime:   39964.20 gradcal_time:      52.97 optimize_time:   39091.44  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+2.30 -2.9857133260350204 HF_ene: -2.7129219167497820 total_runtime:   56071.43 gradcal_time:      52.59 optimize_time:   55135.79  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+2.40 -2.9765163464050701 HF_ene: -2.6811544417572764 total_runtime:   40776.97 gradcal_time:      52.30 optimize_time:   39888.48  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+

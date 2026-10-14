@@ -18,7 +18,7 @@ import operator_pools
 import operator_pools_pauli
 import vqe_methods
 from tVQE import *
-
+import time 
 from openfermion import *
 
 
@@ -183,6 +183,7 @@ def adapt_vqe(hamiltonian_op, pool, reference_ket,
         adapt_conver,
         adapt_thresh ,
         theta_thresh ,
+        param_thresh ,
         adapt_maxiter ,
         psi4_filename   = "psi4_%12.12f"%random.random()
         ):
@@ -210,7 +211,9 @@ def adapt_vqe(hamiltonian_op, pool, reference_ket,
     n_iter_final = 0
     temp_fermi_ops = pool.fermi_ops
     temp_spmat_ops = pool.spmat_ops
-        
+    gradcal_time = []
+    optimize_time = []
+    maxgrad_of_gis = []
     for n_iter in range(0,adapt_maxiter):
         
         
@@ -235,7 +238,7 @@ def adapt_vqe(hamiltonian_op, pool, reference_ket,
         print(" Uncertainty: %12.8f" %uncertainty)
         
         
-        if n_iter > 0 and parameters[0] == 0.0:
+        if n_iter > 0 and parameters[0] <= param_thresh:
             discarded.append(next_index)
             parameters.pop(0)
             ansatz_ops.pop(0)
@@ -249,6 +252,7 @@ def adapt_vqe(hamiltonian_op, pool, reference_ket,
         print(f"CURRENT pool.n_ops: {pool.n_ops}")
         print(f"Discarded operators: {discarded}")
         
+        start1 = time.time()
         for oi in range(pool.n_ops):
 
             gi = pool.compute_gradient_i(oi, curr_state, sig)
@@ -257,7 +261,11 @@ def adapt_vqe(hamiltonian_op, pool, reference_ket,
             if abs(gi) > abs(next_deriv):
                 next_deriv = gi
                 next_index = oi
-
+        end1 = time.time()
+        elapsed1 = end1 - start1
+        print(f"Gradient computation time: {elapsed1:.2f}")
+        gradcal_time.append(elapsed1)
+        
         curr_norm = np.sqrt(curr_norm)  
 
         min_options = {'gtol': theta_thresh, 'disp':False}
@@ -265,7 +273,9 @@ def adapt_vqe(hamiltonian_op, pool, reference_ket,
         max_of_gi = next_deriv
         print(" Norm of <[H,A]> = %12.8f" %curr_norm)   # In ra giá tr? norm c?a gradient t?ng h?p t? t?t c? gi con
         print(" Max  of <[H,A]> = %12.8f" %max_of_gi)   # In ra gradient l?n nh?t sau khi l?p qua t?t c? toán t? trong pool
-
+        
+        maxgrad_of_gis.append(max_of_gi)
+        
         converged = False
         if adapt_conver == "norm":
             if curr_norm < adapt_thresh:
@@ -280,6 +290,7 @@ def adapt_vqe(hamiltonian_op, pool, reference_ket,
         
         if n_iter == (adapt_maxiter - 1):
             n_iter_final = n_iter
+            print(f" Max grad of operators: {maxgrad_of_gis}" )
         elif converged:
             print(" Ansatz Growth Converged!")
             print(" Number of operators in ansatz: ", len(ansatz_ops))
@@ -290,6 +301,7 @@ def adapt_vqe(hamiltonian_op, pool, reference_ket,
                 opstring = pool.get_string_for_term(ansatz_ops[si])
                 print(" %4i %12.8f %s" %(si, parameters[si], opstring) )
             n_iter_final = n_iter
+            print(f" Max grad of operators: {maxgrad_of_gis}" )
             break
                 
         print(" Add operator %4i" %next_index)
@@ -300,10 +312,14 @@ def adapt_vqe(hamiltonian_op, pool, reference_ket,
 
         trial_model = tUCCSD(hamiltonian, ansatz_mat, reference_ket, parameters)
 
-
+        start2 = time.time()
         opt_result = scipy.optimize.minimize(trial_model.energy, parameters, jac=trial_model.gradient,
                 options = min_options, method = 'BFGS', callback=trial_model.callback)
-
+        end2 = time.time()
+        elapsed2 = end2 - start2
+        print(f"Optimization time: {elapsed2:.2f}")
+        optimize_time.append(elapsed2)
+        
         parameters = list(opt_result['x'])
         
         print(f'PARAMETERS: {parameters}')
@@ -315,7 +331,9 @@ def adapt_vqe(hamiltonian_op, pool, reference_ket,
         for si in range(len(ansatz_ops)):
             opstring = pool.get_string_for_term(ansatz_ops[si])
             print(" %4i %12.8f %s" %(si, parameters[si], opstring) )
-    return trial_model.curr_energy, curr_state, parameters, n_iter_final, discarded
+        gradcal_totaltime = sum(gradcal_time)
+        optimize_totaltime = sum(optimize_time)
+    return trial_model.curr_energy, curr_state, parameters, n_iter_final, discarded, gradcal_totaltime, optimize_totaltime
 
 # }}}
 

@@ -61,6 +61,7 @@ def pick(molecule):
   BeH2 = False
   N2 = False
   C2H2 = False
+  H2O = False
   
   folder_name = ''
   n_atoms = 0
@@ -74,6 +75,7 @@ def pick(molecule):
     n_atoms = 4
     folder_name = "H4"
     H4 = True
+    
   elif molecule == "H4L":
     n_atoms = 4
     folder_name = "H4"
@@ -82,6 +84,7 @@ def pick(molecule):
   elif molecule == 'H6':
     n_atoms = 6
     folder_name = "H6"
+    H6 = True
     
   elif molecule == 'H6R':
     n_atoms = 6
@@ -112,8 +115,12 @@ def pick(molecule):
     n_atoms = 14
     folder_name = "C2H2"
     C2H2 = True 
-    
+  
+  elif molecule == 'H2O':
+    n_atoms = 10
+    folder_name = "H2O"
+    H2O = True 
   else:
     raise ValueError("Not supported molecule!")
     
-  return n_atoms, folder_name, H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2
+  return n_atoms, folder_name, H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2, H2O

@@ -1,0 +1,14 @@
+
+0.40 -1.1608926071310188   11 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.45 -1.4928277317306042   11 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.50 -1.7216998815159901   11 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.55 -1.8804280979764494   11 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.60 -1.9903786921012077   11 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.65 -2.0657990032725748   11 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.70 -2.1163747407165099   11 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.75 -2.1488111822718610   11 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.80 -2.1678496269762721   11 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.85 -2.1769171461216752   11 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.90 -2.1785365769386051   11 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+0.95 -2.1745893772499523   11 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 
+1.00 -2.1664914657500027   11 ADAPT_threshold: 0.000100 Theta_threshold: 0.000010 

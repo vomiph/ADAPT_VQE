@@ -1,0 +1,14 @@
+
+
+1.05 -109.0114489679314715 runtime:    1373.82  100 ADAPT_threshold: 0.000100 Theta_threshold: 0.000100 
+1.10 -109.0217903581585546 runtime:    1830.96  100 ADAPT_threshold: 0.000100 Theta_threshold: 0.000100 
+1.15 -109.0177635012557573 runtime:    2037.10  100 ADAPT_threshold: 0.000100 Theta_threshold: 0.000100 
+1.20 -109.0044231667391159 runtime:    1990.26  100 ADAPT_threshold: 0.000100 Theta_threshold: 0.000100 
+1.25 -108.9855287104697368 runtime:    2317.91  100 ADAPT_threshold: 0.000100 Theta_threshold: 0.000100 
+1.30 -108.9635859216462848 runtime:    2252.98  100 ADAPT_threshold: 0.000100 Theta_threshold: 0.000100 
+1.35 -108.9405177646606830 runtime:    7144.74  100 ADAPT_threshold: 0.000100 Theta_threshold: 0.000100 
+1.40 -108.9165442533083166 runtime:    9595.37  100 ADAPT_threshold: 0.000100 Theta_threshold: 0.000100 
+1.45 -108.8928085662729188 runtime:   10022.35  100 ADAPT_threshold: 0.000100 Theta_threshold: 0.000100 
+1.50 -108.8698629319842439 runtime:   11399.13  100 ADAPT_threshold: 0.000100 Theta_threshold: 0.000100 
+
+ ------------------------------ 

@@ -1,0 +1,56 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2.60 -2.9625367275854795 HF_ene: -2.6251044421329892 total_runtime:   41843.52 gradcal_time:      53.04 optimize_time:   41060.49  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+
+
+2.60 -2.9625751145694275 HF_ene: -2.6251044421329901 total_runtime:   42356.19 gradcal_time:      52.92 optimize_time:   41565.92  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+
+
+2.70 -2.9571628914870889 HF_ene: -2.6005289432459442 total_runtime:   41728.96 gradcal_time:      52.22 optimize_time:   40958.40  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+
+
+2.70 -2.9571674137409261 HF_ene: -2.6005289432459433 total_runtime:   42097.78 gradcal_time:      52.01 optimize_time:   41322.72  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+
+
+2.80 -2.9525101059450076 HF_ene: -2.5780532057159533 total_runtime:   73422.42 gradcal_time:      52.57 optimize_time:   72427.75  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+
+
+2.80 -2.9525105722246923 HF_ene: -2.5780532057159551 total_runtime:   72684.00 gradcal_time:      52.13 optimize_time:   71697.01  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+
+
+2.90 -2.9483539677542967 HF_ene: -2.5575284426174312 total_runtime:   45079.72 gradcal_time:      52.48 optimize_time:   44263.30  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+
+
+2.90 -2.9483551473578400 HF_ene: -2.5575284426174294 total_runtime:   44976.85 gradcal_time:      52.30 optimize_time:   44163.26  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+
+
+3.00 -2.9445842295554092 HF_ene: -2.5388085574549413 total_runtime:   48372.72 gradcal_time:      52.12 optimize_time:   47558.79  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+ ------------------------------ 
+3.00 -2.9446120208811539 HF_ene: -2.5388085574549359 total_runtime:   52185.54 gradcal_time:      52.07 optimize_time:   51330.81  200 TotalNorm_threshold: 1e-4 gtol: 1e-4  ftol: 1e-9  xtol: 1e-5 
+
+ ------------------------------ 

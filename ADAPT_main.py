@@ -15,7 +15,7 @@ from pycmf.OBDF import obmp2_downfold
 #from pyscf.fci import direct_uhf, direct_spin1, sci_uhf
 import scipy
 import scipy.linalg
-import vqe_methods 
+import vqe_methods
 import operator_pools
 import pyscf_helper 
 from tVQE import *
@@ -67,6 +67,7 @@ r_ini = params['r_ini']
 step = params['step']
 theta_thresh = params['theta_thresh']
 adapt_thresh = params['adapt_thresh'] 
+param_thresh = params['param_thresh']
 adapt_maxiter = params['maxiter']
 basis = params['basis']
 molecule = params['molecule']
@@ -75,7 +76,9 @@ n_orbital = params['n_orbital']
 spin = params['spin']
 ini_pyscf_dm = params['initial_pyscf_dm']
 orbital = params['orbital']
-
+gtol = params['gtol']
+ftol = params['ftol']
+xtol = params['xtol']
 # Mot so initial guess khac nhu 'atom', 'minao', 'hcore', '1e'...
 # Initial guess mac dinh la 'sad' - superposition of atomic densities
 
@@ -95,28 +98,51 @@ LiH = False
 BeH2 = False
 N2 = False
 C2H2 = False
+H2O = False
 n_atoms = 0
-folder_name = ""
+folder_name = "" 
 
-n_atoms, folder_name, H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2 = minor.pick(molecule)
+n_atoms, folder_name, H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2, H2O = minor.pick(molecule)
 
-OUTPUTFILE = f'{molecule}_ADAPT_{n_orbital}o_{basis}.txt'
-OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
-OUTPUT_HF = os.path.join(folder_name, f'{molecule}_HFADAPT_{n_orbital}o_{basis}.txt')
+def tenfile(folder_name, H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2):
+  if N2: 
+    if orbital == 'hf':
+      OUTPUTFILE = f'{molecule}_{n_orbital}o_{basis}_HF_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(gtol):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}_AS_5678910.txt'
+      OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
+  
+  
+    elif orbital == 'obmp2':
+    
+      OUTPUTFILE = f'{molecule}_{n_orbital}o_{basis}_ROBMP2_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(gtol):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}_AS_5678910.txt'
+      OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
+     
+      
+  else:
+    if orbital == 'hf':
+      OUTPUTFILE = f'{molecule}_{n_orbital}o_{basis}_HF_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(gtol):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}.txt'
+      OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
+     
+      
+    elif orbital == 'obmp2':
+      OUTPUTFILE = f'{molecule}_{n_orbital}o_{basis}_ROBMP2_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(gtol):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}.txt'
+      OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
+  return OUTPUTFILE, OUTPUTPATH
+
+
+OUTPUTFILE, OUTPUTPATH = tenfile(folder_name, H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2)
 
 num_points = int(round((r_final - r_ini) / step)) + 1
 r_array = np.linspace(r_ini, r_final, num_points)
 
 with open(OUTPUTPATH, "a") as f:
   f.write('\n')
-with open(OUTPUT_HF, "a") as f:
-  f.write('\n')
 
 for r in r_array:
   print(f"Bondlength: {r}")
   print(f"ADAPT conervgence threshold: {adapt_thresh}")
-  print(f"ADAPT theta threshold: {theta_thresh}")
-
+  print(f"gtol = {gtol}")
+  print(f"ftol = {ftol}")
+  print(f"xtol = {xtol}")
   start = time.time()
   if H2:
     mol.atom = [['H', (0, 0, 0)], ['H', (0, 0, r)]]
@@ -139,15 +165,47 @@ for r in r_array:
   elif C2H2:
     CH_bond = 1.06
     mol.atom = [['C', (0.0, 0.0, -r)], ['C', (0.0, 0.0, r)], ['H', (0.0, 0.0, -r - CH_bond)], ['H', (0.0, 0.0, r + CH_bond)]]
+  elif H2O:
+    angle_deg = 104.5
+    half_angle_rad = np.radians(angle_deg / 2.0)
+    mol.atom = [
+    ['O', (0.0, 0.0, 0.0)],
+    ['H', (0.0,  r * np.sin(half_angle_rad), r * np.cos(half_angle_rad))],
+    ['H', (0.0, -r * np.sin(half_angle_rad), r * np.cos(half_angle_rad))]]
   else: 
     raise ValueError(f"Unsupported molecule: {molecule}")
   
   mol.build()
   n_act = [n_orbital, n_orbital]    # Closed shell -> spin a = spin b
-  n_core = [0,0]               
+  if N2: 
+    n_core = [4,4]
+    caslist_a = [5,6,7,8,9,10]   
+    caslist_b = [5,6,7,8,9,10]
+  elif C2H2:
+    n_core = [6,6]
+    caslist_a = [5,6,7,8,9,10]   
+    caslist_b = [5,6,7,8,9,10]
+  elif LiH:
+    n_core = [0,0]
+    if n_orbital == 8:
+      caslist_a = [1,2,3,6,7,15,16,19]   
+      caslist_b = [1,2,3,6,7,15,16,19]
+    elif n_orbital == 6:
+      caslist_a = [1,2,6,15,16,19]   
+      caslist_b = [1,2,6,15,16,19]
+    elif n_orbital == 4:
+      caslist_a = [1,2,3,7]   
+      caslist_b = [1,2,3,7]
+  elif H2O:
+    n_core = [2,2]
+    caslist_a = [3,4,5,6,7,8]   
+    caslist_b = [3,4,5,6,7,8]
+  else:
+    n_core = [0,0]    
+    caslist_a = list(range(n_core[0] + 1, n_act[0] + n_core[0] + 1))    
+    caslist_b = list(range(n_core[1] + 1, n_act[1] + n_core[1] + 1))           
   num_particles = [n_atoms//2, n_atoms - n_atoms//2]  # Closed shell -> num_particles_a = num_particles_b
-  caslist_a = list(range(n_core[0] + 1, n_act[0] + n_core[0] + 1))    
-  caslist_b = list(range(n_core[1] + 1, n_act[1] + n_core[1] + 1))  
+    
   
   print(f'CASLIST_a: {caslist_a} \n CASLIST_b: {caslist_b}')
   
@@ -192,27 +250,28 @@ for r in r_array:
     if openshell:
       cas = mcscf.CASCI(myuhf, n_act[0], nelec)
       Cact = cas.sort_mo(active_space, base=0)
-      print(Cact)
+      #print(Cact)
     else:
       cas = mcscf.CASCI(myrhf, n_act[0], nelec)
       Cact = cas.sort_mo(active_space, base=0)
-      print(Cact)
+      print(f'Cact.shape = {Cact.shape}')
+      
   elif orbital == 'obmp2':
     print("USING OBMP2 ORBITALS")
     if openshell:
       obmp2 = OBMP2(myuhf)
       obmp2.second_order = True
       obmp2.kernel()
-      cas = mcscf.CASCI(obmp2, n_act[0], nelec)
+      cas = mcscf.CASCI(myuhf, n_act[0], nelec)
       Cact = cas.sort_mo(active_space, base=0)
-      print(Cact)
+      #print(Cact)
     else:
       obmp2 = OBMP2(myrhf)
       obmp2.second_order = True
       obmp2.kernel()
-      cas = mcscf.CASCI(obmp2, n_act[0], nelec)  
+      cas = mcscf.CASCI(myrhf, n_act[0], nelec)  
       Cact = cas.sort_mo(active_space, base=0)
-      print(Cact)
+      print(f'Cact.shape = {Cact.shape}')
   else: 
     raise ValueError(f"Unsupported orbital type: {orbital}")
   
@@ -270,8 +329,8 @@ for r in r_array:
   adapt_conver= 'norm' 
   random.seed(10)
   vqe_methods.max_memory = 10000
-  [e,v,params,n_iter_final] = vqe_methods.adapt_vqe(fermi_ham, pool, reference_ket, adapt_conver, adapt_thresh, 
-                                      theta_thresh, adapt_maxiter,
+  [e,v,params,n_iter_final, gradcal_totaltime, optimize_totaltime] = vqe_methods.adapt_vqe(fermi_ham, pool, reference_ket, adapt_conver, adapt_thresh, 
+                                      gtol, ftol, xtol, adapt_maxiter,
                                       psi4_filename   = "psi4_%12.12f"%random.random())
   
   print("Final ADAPT-VQE energy: %12.16f" %e)
@@ -281,9 +340,7 @@ for r in r_array:
   elapsed_time = end - start
   
   with open(OUTPUTPATH, "a") as f:
-    f.write(f"{r:>4.2f} {e:>10.16f} runtime: {elapsed_time:>10.2f} {n_iter_final + 1:>4.0f} ADAPT_threshold: {adapt_thresh:>5.6f} Theta_threshold: {theta_thresh:>5.6f} \n")
-  with open(OUTPUT_HF, "a") as f:
-    f.write(f"{r:>4.2f} {hf_ene:>10.16f} {n_iter_final + 1:>4.0f} ADAPT_threshold: {adapt_thresh:>5.6f} Theta_threshold: {theta_thresh:>5.6f} \n")
+    f.write(f"{r:>4.2f} {e:>10.16f} HF_ene: {hf_ene:>10.16f} total_runtime: {elapsed_time:>10.2f} gradcal_time: {gradcal_totaltime:>10.2f} optimize_time: {optimize_totaltime:>10.2f} {n_iter_final + 1:4d} TotalNorm_threshold: 1e{math.log10(adapt_thresh):.0f} gtol: 1e{math.log10(gtol):.0f}  ftol: 1e{math.log10(ftol):.0f}  xtol: 1e{math.log10(xtol):.0f} \n")
    
 with open(OUTPUTPATH, "a") as f:
   f.write('\n ------------------------------ \n')

@@ -1,0 +1,16 @@
+
+
+
+
+1.55 -2.9835967874729126  150 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000010  Param_threshold: 0.000000001000 
+
+1.55 -2.9835967874729126  150 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000010  Param_threshold: 0.000000001000 
+
+1.55 -2.9835967874729126  150 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000010  Param_threshold: 0.000000001000 
+
+1.60 -2.9581795606495902  150 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000010  Param_threshold: 0.000000001000 
+
+1.60 -2.9581795606495902  150 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000010  Param_threshold: 0.000000001000 
+
+1.60 -2.9581795606495893  150 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000010  Param_threshold: 0.000000001000 
+

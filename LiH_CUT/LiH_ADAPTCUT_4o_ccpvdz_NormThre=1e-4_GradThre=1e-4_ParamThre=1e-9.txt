@@ -1,0 +1,110 @@
+
+1.55 -7.9830914243859885 runtime:      13.27   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.60 -7.9836561629585905 runtime:      14.92   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.65 -7.9835900956378039 runtime:      14.10   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.70 -7.9829901704311794 runtime:      13.43   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.75 -7.9819391119913110 runtime:      12.98   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.80 -7.9805075778341630 runtime:      11.70   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.85 -7.9787560388289647 runtime:      11.92   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.90 -7.9767363353874021 runtime:      11.16   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.95 -7.9744929869184027 runtime:      11.46   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+2.00 -7.9720642905177534 runtime:      10.68   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+ ------------------------------ 
+
+
+
+
+1.55 -7.9830914243859823 runtime:      10.66   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.55 -7.9830914243859876 runtime:      10.77   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+1.55 -7.9830914243859841 runtime:      10.78   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.55 -7.9830914243859858 runtime:      10.90   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+
+1.60 -7.9836561629585869 runtime:      10.08   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.60 -7.9836561629585905 runtime:      10.05   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.60 -7.9836561629585869 runtime:      10.16   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+1.60 -7.9836561629585940 runtime:      10.10   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+
+1.65 -7.9835900956377994 runtime:       9.87   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.65 -7.9835900956377994 runtime:       9.84   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.65 -7.9835900956377994 runtime:       9.94   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+1.65 -7.9835900956377941 runtime:       9.93   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+
+1.70 -7.9829901704311794 runtime:       9.74   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.70 -7.9829901704311794 runtime:       9.77   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.70 -7.9829901704311830 runtime:       9.82   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.70 -7.9829901704311812 runtime:       9.87   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.75 -7.9819391119913092 runtime:       9.68   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.75 -7.9819391119913110 runtime:       9.72   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.75 -7.9819391119913057 runtime:       9.78   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.75 -7.9819391119913083 runtime:       9.78   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.80 -7.9805075778341701 runtime:       9.85   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.80 -7.9805075778341612 runtime:       9.98   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.80 -7.9805075778341683 runtime:       9.91   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.80 -7.9805075778341674 runtime:      10.01   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.85 -7.9787560388289593 runtime:       9.90   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.85 -7.9787560388289629 runtime:       9.95   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.85 -7.9787560388289638 runtime:       9.94   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.85 -7.9787560388289682 runtime:      10.08   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.90 -7.9767363353874039 runtime:       9.58   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.90 -7.9767363353874057 runtime:       9.64   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.90 -7.9767363353874003 runtime:       9.65   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.90 -7.9767363353874039 runtime:       9.70   14 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.95 -7.9744929869184009 runtime:       9.18   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.95 -7.9744929869184054 runtime:       9.25   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.95 -7.9744929869184018 runtime:       9.23   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+1.95 -7.9744929869184027 runtime:       9.30   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+2.00 -7.9720642905177579 runtime:       9.20   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+ ------------------------------ 
+2.00 -7.9720642905177543 runtime:       9.25   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+ ------------------------------ 
+2.00 -7.9720642905177490 runtime:       9.24   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+ ------------------------------ 
+2.00 -7.9720642905177543 runtime:       9.33   13 ADAPT_threshold: 0.000100 Optimizer_threshold: 0.000100 Param_threshold: 0.000000001000  
+
+ ------------------------------ 

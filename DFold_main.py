@@ -67,15 +67,17 @@ r_final = params['r_final']
 r_ini = params['r_ini']
 step = params['step']
 theta_thresh = params['theta_thresh']
-adapt_thresh = params['adapt_thresh'] 
+adapt_thresh = params['adapt_thresh']
+param_thresh = params['param_thresh'] 
 adapt_maxiter = params['maxiter']
 basis = params['basis']
 molecule = params['molecule']
 openshell = params['openshell']
 n_orbital = params['n_orbital']
 spin = params['spin']
-
 ini_pyscf_dm = params['initial_pyscf_dm']
+orbital = params['orbital']
+
 # Mot so initial guess khac nhu 'atom', 'minao', 'hcore', '1e'...
 # Initial guess mac dinh la 'sad' - superposition of atomic densities
 
@@ -91,13 +93,33 @@ H6lattice = False
 n_atoms = 0
 folder_name = ""
 
-n_atoms, folder_name, H6ring, H4lattice, H6lattice = minor.pick(molecule)
+n_atoms, folder_name, H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2 = minor.pick(molecule)
 
 
-OUTPUTFILE = f'{molecule}_DFold_{n_orbital}o_{basis}_ROBMP2_RAMenhanced.txt'
-OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
-
-OUTPUT_HF = os.path.join(folder_name, f'{molecule}_HFDFold_{n_orbital}o_{basis}_ROBMP2_RAMenhanced.txt')
+def tenfile(folder_name, H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2):
+  if N2: 
+    if orbital == 'hf':
+      OUTPUTFILE = f'{molecule}_DownFold_CUT_{n_orbital}o_{basis}_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(theta_thresh):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}_AS_5678910.txt'
+      OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
+      OUTPUT_HF = os.path.join(folder_name, f'{molecule}_HF_DownFold_CUT_{n_orbital}o_{basis}_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(theta_thresh):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}_AS_5678910.txt')
+      OUTPUT_CUT = os.path.join(folder_name, f'{molecule}_DownFold_CUT_DISCARDED_{n_orbital}o_{basis}_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(theta_thresh):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}_AS_5678910.txt')
+    elif orbital == 'obmp2':
+      OUTPUTFILE = f'{molecule}_DownFold_CUT_{n_orbital}o_{basis}_ROBMP2_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(theta_thresh):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}_AS_5678910.txt'
+      OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
+      OUTPUT_HF = os.path.join(folder_name, f'{molecule}_HF_DownFold_CUT_ROBMP2_{n_orbital}o_{basis}_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(theta_thresh):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}_AS_5678910.txt')
+      OUTPUT_CUT = os.path.join(folder_name, f'{molecule}_DownFold_CUT_ROBMP2_DISCARDED_{n_orbital}o_{basis}_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(theta_thresh):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}_AS_5678910.txt')
+  else:
+    if orbital == 'hf':
+      OUTPUTFILE = f'{molecule}_DownFold_CUT_{n_orbital}o_{basis}_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(theta_thresh):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}.txt'
+      OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
+      OUTPUT_HF = os.path.join(folder_name, f'{molecule}_HF_DownFold_CUT_{n_orbital}o_{basis}_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(theta_thresh):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}.txt')
+      OUTPUT_CUT = os.path.join(folder_name, f'{molecule}_DownFold_CUT_DISCARDED_{n_orbital}o_{basis}_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(theta_thresh):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}.txt')
+    elif orbital == 'obmp2':
+      OUTPUTFILE = f'{molecule}_DownFold_CUT_{n_orbital}o_{basis}_ROBMP2_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(theta_thresh):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}.txt'
+      OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
+      OUTPUT_HF = os.path.join(folder_name, f'{molecule}_HF_DownFold_CUT_ROBMP2_{n_orbital}o_{basis}_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(theta_thresh):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}.txt')
+      OUTPUT_CUT = os.path.join(folder_name, f'{molecule}_DownFold_CUT_ROBMP2_DISCARDED_{n_orbital}o_{basis}_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(theta_thresh):.0f}_ParamThre=1e{math.log10(param_thresh):.0f}.txt')
+    return OUTPUTFILE, OUTPUTPATH, OUTPUT_HF, OUTPUT_CUT
 
 num_points = int(round((r_final - r_ini) / step)) + 1
 r_array = np.linspace(r_ini, r_final, num_points)
@@ -173,7 +195,7 @@ for r in r_array:
   robact.ene_tot = getattr(robmp, "ene_tot", None)
   robact.fock_hf = getattr(robmp, "fock_hf", None)
   robact.c1 = getattr(robmp, "c1", None)
-  robact.second_order = True
+  robact.second_order = True 
   
   robact.tmp1 = robmp.tmp1
   robact.tmp1_bar = robmp.tmp1_bar
@@ -233,13 +255,12 @@ for r in r_array:
   pool = operator_pools.singlet_GSD()
   pool.init(norb, num_elec_a, num_elec_b, norb - num_elec_a, norb - num_elec_b)
   
-  adapt_thresh = 1e-4
-  theta_thresh = 1e-4
-  #adapt_maxiter = 50
+  #adapt_maxiter = 50 
   adapt_conver= 'norm'
-  random.seed(10)
+  random.seed(10) 
   #vqe_methods.max_memory = 10000
-  [e,v,params,n_iter_final,discarded] = vqe_methods.adapt_vqe(fermi_ham, pool, reference_ket, adapt_conver, adapt_thresh, 
+
+  [e, v, params, n_iter_final, discarded, gradcal_totaltime, optimize_totaltime] = vqe_methods.adapt_vqe(fermi_ham, pool, reference_ket, adapt_conver, adapt_thresh, 
                                       theta_thresh, adapt_maxiter,
                                       psi4_filename   = "psi4_%12.12f"%random.random())
   
@@ -249,9 +270,9 @@ for r in r_array:
   end = time.time()
   elapsed_time = end - start
   with open(OUTPUTPATH, "a") as f:
-    f.write(f"{r:>4.2f} {e:>10.16f} {adapt_thresh:>5.4f} {theta_thresh:>5.4f} time: {elapsed_time:>10.4f} {n_iter_final:>4.0f} {discarded}\n")
+    f.write(f"{r:>4.2f} {e:>10.16f} total_runtime: {elapsed_time:>10.2f} gradcal_time: {gradcal_totaltime:>10.2f} optimize_time: {optimize_totaltime:>10.2f} {n_iter_final + 1:>4.0f} ADAPT_threshold: {adapt_thresh:>5.8f} Optimizer_threshold: {theta_thresh:>5.8f} Param_threshold: {param_thresh:>12.12f}  \n")
   with open(OUTPUT_HF, "a") as f:
-    f.write(f"{r:>4.2f} {hf_ene:>10.16f} {n_iter_final:>4.0f}\n")
+    f.write(f"{r:>4.2f} {hf_ene:>10.16f} total_runtime: {elapsed_time:>10.2f} gradcal_time: {gradcal_totaltime:>10.2f} optimize_time: {optimize_totaltime:>10.2f} {n_iter_final + 1:>4.0f} ADAPT_threshold: {adapt_thresh:>5.8f} Optimizer_threshold: {theta_thresh:>5.8f} Param_threshold: {param_thresh:>12.12f}  \n")
   
 with open(OUTPUTPATH, "a") as f:
   f.write('\n ------------------------------ \n')

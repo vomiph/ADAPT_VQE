@@ -1,0 +1,14 @@
+
+2.25 -15.5835207893784720 HF_ene: -15.5835207897196870 total_runtime:   15412.28 gradcal_time:       0.00 optimize_time:   15411.11  200 mcounts: 360387814 TotalNorm_threshold: 1e-4
+
+ ------------------------------ 
+
+
+2.25 -15.5835207893784773 HF_ene: -15.5835207897196835 total_runtime:   15427.46 gradcal_time:     698.71 optimize_time:   13569.50  200 mcounts: 360387814 TotalNorm_threshold: 1e-4 gtol: 1e-4 
+
+ ------------------------------ 
+
+
+2.25 -15.5835207893784666 HF_ene: -15.5835207897196906 total_runtime:   15537.69 gradcal_time:     715.44 optimize_time:   13640.14  200 mcounts: 360387814 TotalNorm_threshold: 1e-4 gtol: 1e-4 
+
+ ------------------------------ 

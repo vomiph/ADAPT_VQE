@@ -1,0 +1,24 @@
+
+1.60 -3.0883416963267845 HF_ene: -2.9581795606495893 total_runtime:    4901.43 gradcal_time:      26.83 optimize_time:    4671.12  100 ADAPT_threshold: 0.00010000 Theta_threshold: 0.00010000 
+
+ ------------------------------ 
+
+
+4.00 -2.9390582120647228 HF_ene: -2.3471912738222707 total_runtime:   14251.86 gradcal_time:      53.84 optimize_time:   13652.83  200 ADAPT_threshold: 0.00010000 Theta_threshold: 0.00010000 
+
+ ------------------------------ 
+4.00 -2.9390582120646296 HF_ene: -2.3471912738222693 total_runtime:   14266.77 gradcal_time:      54.37 optimize_time:   13666.72  200 ADAPT_threshold: 0.00010000 Theta_threshold: 0.00010000 
+
+ ------------------------------ 
+
+
+
+5.00 -2.9394501140587490 HF_ene: -2.2861750224371118 total_runtime:   15415.50 gradcal_time:      52.99 optimize_time:   14805.02  200 ADAPT_threshold: 1e-4 Optimizer_threshold: 1e-4 
+
+ ------------------------------ 
+5.00 -2.9394501140587530 HF_ene: -2.2861750224371118 total_runtime:   15469.94 gradcal_time:      52.96 optimize_time:   14857.40  200 ADAPT_threshold: 1e-4 Optimizer_threshold: 1e-4 
+
+ ------------------------------ 
+5.00 -2.9394501140587481 HF_ene: -2.2861750224371109 total_runtime:   15548.18 gradcal_time:      54.51 optimize_time:   14930.87  200 ADAPT_threshold: 1e-4 Optimizer_threshold: 1e-4 
+
+ ------------------------------ 
