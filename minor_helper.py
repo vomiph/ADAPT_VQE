@@ -62,7 +62,7 @@ def pick(molecule):
   N2 = False
   C2H2 = False
   H2O = False
-  
+
   folder_name = ''
   n_atoms = 0
   

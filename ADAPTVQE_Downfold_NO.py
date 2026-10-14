@@ -82,20 +82,6 @@ mol.spin = spin
 mol.max_memory = 10000
 print("mol.max_memory =", mol.max_memory)
 
-H2 = False
-H4 = False
-H6 = False
-H6ring = False
-H4lattice = False
-H6lattice = False
-LiH = False
-BeH2 = False
-N2 = False
-C2H2 = False
-H2O = False
-n_atoms = 0
-folder_name = "" 
-
 n_atoms, folder_name, H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2, H2O = minor.pick(molecule)
 
 folder_name += "_DF_NO"
@@ -110,51 +96,61 @@ def tenfile(folder_name, N2):
   else:
       OUTPUTFILE = f'{molecule}_NO_AdaptDF_NormThre=1e{math.log10(adapt_thresh):.0f}_GradThre=1e{math.log10(gtol):.0f}_{n_orbital}o_{basis}.txt'
       OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
-      
-  return OUTPUTFILE, OUTPUTPATH
+  return OUTPUTPATH
 
 for r in r_array:
   print(f"Bondlength: {r:2f}")
   print(f"ADAPT Norm convergence threshold: {adapt_thresh}")
   print(f"ADAPT optimizer gradient threshold gtol: {gtol}")
   start = time.time()
-  if H2:
-    mol.atom = [['H', (0, 0, 0)], ['H', (0, 0, r)]]
-  elif H4:
-    mol.atom = [['H', (0, 0, 0)], ['H', (0, 0, r)], ['H', (0, 0, 2*r)], ['H', (0, 0, 3*r)]]
-  elif H6:
-    mol.atom = [['H', (0, 0, 0)], ['H', (0, 0, r)], ['H', (0, 0, 2*r)], ['H', (0, 0, 3*r)], ['H', (0, 0, 4*r)], ['H', (0, 0, 5*r)]]
-  elif H6ring:
-    mol.atom = [['H', (0, r*np.cos(k*2*np.pi/6), r*np.sin(k*2*np.pi/6))] for k in range(n_atoms)]
-  elif H4lattice:
-    mol.atom = [['H', (0.0, 0.0, 0.0)], ['H', (0.0, r, 0.0)], ['H', (r, 0.0, 0.0)], ['H', (r, r, 0.0)]]
-  elif H6lattice:
-    mol.atom = [['H', (0.0, 0.0, 0.0)], ['H', (0.0, r, 0.0)], ['H', (0, 2*r, 0.0)], ['H', (r, 0.0, 0.0)], ['H', (r, r, 0.0)], ['H', (r, 2*r, 0.0)]]
-  elif LiH:
-    mol.atom = [['Li', (0.0, 0.0, 0.0)], ['H', (0.0, r, 0.0)]]
-  elif N2:
-    mol.atom = [['N', (0.0, 0.0, 0.0)], ['N', (0.0, 0.0, r)]]
-  elif BeH2:  
-    mol.atom = [['Be', (0.0, 0.0, 0.0)], ['H', (0.0, 0.0, r)], ['H', (0.0, 0.0, -r)]]
-  elif C2H2:
-    CH_bond = 1.06
-    mol.atom = [['C', (0.0, 0.0, -r)], ['C', (0.0, 0.0, r)], ['H', (0.0, 0.0, -r - CH_bond)], ['H', (0.0, 0.0, r + CH_bond)]]
-  elif H2O:
-    angle_deg = 104.5
-    half_angle_rad = np.radians(angle_deg / 2.0)
-    mol.atom = [
-    ['O', (0.0, 0.0, 0.0)],
-    ['H', (0.0,  r * np.sin(half_angle_rad), r * np.cos(half_angle_rad))],
-    ['H', (0.0, -r * np.sin(half_angle_rad), r * np.cos(half_angle_rad))]]
-  else: 
-    raise ValueError(f"Unsupported molecule: {molecule}")
+  def build_mol(H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2, H2O):
+    if H2:
+      mol.atom = [['H', (0, 0, 0)], ['H', (0, 0, r)]]
+      mol.build()
+    elif H4:
+      mol.atom = [['H', (0, 0, 0)], ['H', (0, 0, r)], ['H', (0, 0, 2*r)], ['H', (0, 0, 3*r)]]
+      mol.build()
+    elif H6:
+      mol.atom = [['H', (0, 0, 0)], ['H', (0, 0, r)], ['H', (0, 0, 2*r)], ['H', (0, 0, 3*r)], ['H', (0, 0, 4*r)], ['H', (0, 0, 5*r)]]
+      mol.build()
+    elif H6ring:
+      mol.atom = [['H', (0, r*np.cos(k*2*np.pi/6), r*np.sin(k*2*np.pi/6))] for k in range(n_atoms)]
+      mol.build()
+    elif H4lattice:
+      mol.atom = [['H', (0.0, 0.0, 0.0)], ['H', (0.0, r, 0.0)], ['H', (r, 0.0, 0.0)], ['H', (r, r, 0.0)]]
+      mol.build()
+    elif H6lattice:
+      mol.atom = [['H', (0.0, 0.0, 0.0)], ['H', (0.0, r, 0.0)], ['H', (0, 2*r, 0.0)], ['H', (r, 0.0, 0.0)], ['H', (r, r, 0.0)], ['H', (r, 2*r, 0.0)]]
+      mol.build()
+    elif LiH:
+      mol.atom = [['Li', (0.0, 0.0, 0.0)], ['H', (0.0, r, 0.0)]]
+      mol.build()
+    elif N2:
+      mol.atom = [['N', (0.0, 0.0, 0.0)], ['N', (0.0, 0.0, r)]]
+      mol.build() 
+    elif BeH2:
+      mol.atom = [['Be', (0.0, 0.0, 0.0)], ['H', (0.0, 0.0, -r)], ['H', (0.0, 0.0, r)]]
+      mol.build()
+    elif C2H2:
+      CH_bond = 1.06
+      mol.atom = [['C', (0.0, 0.0, -r)], ['C', (0.0, 0.0, r)], ['H', (0.0, 0.0, -r - CH_bond)], ['H', (0.0, 0.0, r + CH_bond)]]
+      mol.build()
+    elif H2O:
+      angle_deg = 104.5
+      half_angle_rad = np.radians(angle_deg / 2.0)
+      mol.atom = [
+      ['O', (0.0, 0.0, 0.0)],
+      ['H', (0.0,  r * np.sin(half_angle_rad), r * np.cos(half_angle_rad))],
+      ['H', (0.0, -r * np.sin(half_angle_rad), r * np.cos(half_angle_rad))]]
+      mol.build()
+    else: 
+      raise ValueError(f"Unsupported molecule: {molecule}")
+  build_mol(H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2, H2O)
 
-  mol.build()
-  
-  OUTPUTFILE, OUTPUTPATH = tenfile(folder_name, N2)
+  OUTPUTPATH = tenfile(folder_name, N2)
   with open(OUTPUTPATH, "a") as f:
     f.write('\n')
-  
+
   n_act = [n_orbital, n_orbital]    
   if N2: 
     n_core = [4,4]
@@ -187,9 +183,8 @@ for r in r_array:
   caslist = [caslist_a, caslist_b]
   
   active_space = (np.array(caslist_a) - 1).tolist()
-  num_orbitals = len(active_space)
   
-  #==============================Thong tin dau vao==============================
+  #============================== OBMP2 INPUT + NATURAL ORBITAL PREPARATION ==============================
   
   if openshell:
     myuhf = scf.UHF(mol)
@@ -260,7 +255,6 @@ for r in r_array:
   robact.c0_tot = getattr(obmp2, "c0_tot", None)
   robact.ene_tot = getattr(obmp2, "ene_tot", None)
   robact.second_order = True 
-  
   robact.kernel()
 
   h1mo_act_eff = robact.h1mo_act_eff   
@@ -276,7 +270,7 @@ for r in r_array:
   sq_ham = pyscf_helper.SQ_Hamiltonian()
   sq_ham.init(h1, h2, Cact, S)
   hf_ene = ene_inact + sq_ham.energy_of_determinant(range(nelec[0]),range(nelec[1]))
-  print("HF Energy: %12.8f" %hf_ene)
+  print("Reference Energy: %12.8f" %hf_ene)
   
   fermi_ham  = sq_ham.export_FermionOperator()
   hamiltonian = openfermion.get_sparse_operator(fermi_ham)
@@ -295,7 +289,6 @@ for r in r_array:
   
   [e,v] = scipy.sparse.linalg.eigsh(hamiltonian.real,1,which='SA',v0=reference_ket.todense())
   
-      
   for ei in range(len(e)):
       S2 = v[:,ei].conj().T.dot(s2.dot(v[:,ei]))
       print(" State %4i: %12.8f au  <S2>: %12.8f" %(ei,e[ei]+ene_inact,S2))
@@ -314,8 +307,8 @@ for r in r_array:
                                       psi4_filename   = "psi4_%12.12f"%random.random())
   
                                       
-  print(" Final ADAPT-VQE energy: %12.15f" %e)
-  print(" <S^2> of final state  : %12.8f" %(v.conj().T.dot(s2.dot(v))[0,0].real))
+  print("Final ADAPT-VQE energy: %12.15f" %e)
+  print("<S^2> of final state  : %12.8f" %(v.conj().T.dot(s2.dot(v))[0,0].real))
   
   end = time.time()
   elapsed_time = end - start
