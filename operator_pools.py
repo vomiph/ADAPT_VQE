@@ -13,7 +13,6 @@ class OperatorPool:
         self.n_occ_b = 0
         self.n_vir_a = 0
         self.n_vir_b = 0
-
         self.n_spin_orb = 0
         self.gradient_print_thresh = 0
 

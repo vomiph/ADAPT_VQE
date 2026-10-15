@@ -17,10 +17,7 @@ import operator_pools_pauli
 import vqe_methods
 from tVQE import *
 import time
-
 from openfermion import *
-
-
 import pyscf_helper
 
 def adapt_vqe_tetris(hamiltonian_op, pool, reference_ket, file_out, Tetris,
