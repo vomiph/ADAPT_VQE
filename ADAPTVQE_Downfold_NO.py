@@ -21,6 +21,7 @@ from tVQE import *
 import os
 import json
 import minor_helper as minor
+from no_mapping import map_canonical_to_no
 
 INPUTFILE = 'ADAPT_INPUT.json'
 
@@ -231,10 +232,17 @@ for r in r_array:
   #Extract new MO coefficients in NO basis
   no_coeff = rotated_dict['mo_coeff']
 
+  """
   #Apply NO basis onto active space
   cas = mcscf.CASCI(myuhf if openshell else myrhf, n_act[0], nelec)
   cas.mo_coeff = no_coeff
   Cact = cas.sort_mo(active_space, base=0)
+  """
+  info = map_canonical_to_no(obmp2, myrhf, caslist_a,
+                             nocc_expected=(n_atoms - sum(n_core)) // 2)
+  no_active = info['no_active']          # chọn NO theo nội dung, không theo vị trí
+  Cact = no_coeff[:, no_active]
+  print("Cact shape =", Cact.shape, "| caslist_no =", info['caslist_no'])
 
   #============================== DOWNFOLD ==============================
   print("Downfold starts")
