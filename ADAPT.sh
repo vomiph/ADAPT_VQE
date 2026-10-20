@@ -1,8 +1,8 @@
 #!/bin/bash
 
-#SBATCH --job-name=H6hf_grad-5_r26  ### Job name
-#SBATCH --output=/data/vmphuoc/VQE/H6/ADAPT_H6_HF_r26_norm1e-4_gtol-5_output.out          ### Standard output file
-#SBATCH --output=/data/vmphuoc/VQE/H6/ADAPT_H6_HF_r26_norm1e-4_gtol-5_error.err             ### Standard error file
+#SBATCH --job-name=H4hf_grad-5_r05_30  ### Job name
+#SBATCH --output=/data/vmphuoc/VQE/H4/ADAPT_H4_HF_r05_30_norm1e-4_gtol-5_output.out          ### Standard output file
+#SBATCH --output=/data/vmphuoc/VQE/H4/ADAPT_H4_HF_r05_30_norm1e-4_gtol-5_error.err             ### Standard error file
 #SBATCH --partition=normal             ### queue
 #SBATCH --nodes=1                     ### Number of nodes
 #SBATCH --ntasks=1                    ### Number of tasks per node
@@ -13,9 +13,9 @@ start=$(date +%s)
 # input-file/code trong đường dẫn /home
 INPUT_FILE="/home/vmphuoc/VQE/ADAPT_main.py"
 # Ghi output trực tiếp ra /data
-OUTPUT_DIR="/data/vmphuoc/VQE/H6/$SLURM_JOB_ID"
+OUTPUT_DIR="/data/vmphuoc/VQE/H4/$SLURM_JOB_ID"
 mkdir -p $OUTPUT_DIR
-OUTPUT_FILE="$OUTPUT_DIR/ADAPT_H6_HF_r26_norm1e-4_gtol-5_result.txt"
+OUTPUT_FILE="$OUTPUT_DIR/ADAPT_H4_HF_r05_30_norm1e-4_gtol-5_result.txt"
 
 # ====================================================================#
 # LƯU Ý: 2 DÒNG COMMAND NÀY LÀ BẮT BUỘC PHẢI CÓ TRONG FILE SUBMIT JOB

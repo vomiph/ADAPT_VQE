@@ -1,9 +1,8 @@
 #!/bin/bash
-#!/bin/bash
 
-#SBATCH --job-name=H6_DFCan-4-5_21_25  ### Job name
-#SBATCH --output=/data/vmphuoc/VQE/H6_DF/DF_H6_r21_25_norm1e-4_grad1e-5_output.out          ### Standard output file
-#SBATCH --output=/data/vmphuoc/VQE/H6_DF/DF_H6_r21_25_norm1e-4_grad1e-5_error.err             ### Standard error file
+#SBATCH --job-name=H4_DFCan-4-5_05_30  ### Job name
+#SBATCH --output=/data/vmphuoc/VQE/H4_DF/DF_H4_r05_30_norm1e-4_grad1e-5_output.out          ### Standard output file
+#SBATCH --output=/data/vmphuoc/VQE/H4_DF/DF_H4_r05_30_norm1e-4_grad1e-5_error.err             ### Standard error file
 #SBATCH --partition=normal             ### queue
 #SBATCH --nodes=1                     ### Number of nodes
 #SBATCH --ntasks=1                    ### Number of tasks per node 
@@ -14,9 +13,9 @@ start=$(date +%s)
 # input-file/code trong du?ng d?n /home
 INPUT_FILE="/home/vmphuoc/VQE/ADAPTVQE_DownFold.py"
 # Ghi output tr?c ti?p ra /data
-OUTPUT_DIR="/data/vmphuoc/VQE/H6_DF/$SLURM_JOB_ID"
+OUTPUT_DIR="/data/vmphuoc/VQE/H4_DF/$SLURM_JOB_ID"
 mkdir -p $OUTPUT_DIR
-OUTPUT_FILE="$OUTPUT_DIR/DF_H6_r21_25_norm1e-4_grad1e-5_result.txt"
+OUTPUT_FILE="$OUTPUT_DIR/DF_H4_r05_30_norm1e-4_grad1e-5_result.txt"
 
 # ====================================================================#
 # LUU Ý: 2 DÒNG COMMAND NÀY LÀ B?T BU?C PH?I CÓ TRONG FILE SUBMIT JOB

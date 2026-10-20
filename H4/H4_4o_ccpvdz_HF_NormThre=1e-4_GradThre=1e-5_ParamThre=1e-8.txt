@@ -54,3 +54,59 @@
 3.00 -1.9607433364421034 HF_ene: -1.6546583019895234 total_runtime:      98.01 gradcal_time:       0.68 optimize_time:      90.57   12 ADAPT_threshold: 0.00010000 Theta_threshold: 0.00001000 
 
  ------------------------------ 
+
+0.50 -1.7259119498913444 HF_ene: -1.7216998815159901 total_runtime:      33.89 gradcal_time:       0.80 optimize_time:      26.40   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+0.55 -1.8850277702878522 HF_ene: -1.8804280979764503 total_runtime:      27.63 gradcal_time:       0.77 optimize_time:      19.68   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+0.60 -1.9955818592992474 HF_ene: -1.9903786921012077 total_runtime:      26.54 gradcal_time:       0.81 optimize_time:      19.41   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+0.65 -2.0718576917665366 HF_ene: -2.0657990032725730 total_runtime:      26.16 gradcal_time:       0.80 optimize_time:      18.08   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+0.70 -2.1235719603171521 HF_ene: -2.1163747407165130 total_runtime:      29.63 gradcal_time:       0.79 optimize_time:      21.49   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+0.75 -2.1574386760655306 HF_ene: -2.1488111822718610 total_runtime:      26.23 gradcal_time:       0.80 optimize_time:      18.12   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+0.80 -2.1781848331988920 HF_ene: -2.1678496269762721 total_runtime:      26.02 gradcal_time:       0.80 optimize_time:      17.94   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+0.85 -2.1892154201869789 HF_ene: -2.1769171461216752 total_runtime:      26.14 gradcal_time:       0.79 optimize_time:      17.91   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+0.90 -2.1930426593549814 HF_ene: -2.1785365769386060 total_runtime:      25.97 gradcal_time:       0.81 optimize_time:      17.82   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+0.95 -2.1915621046558011 HF_ene: -2.1745893772499514 total_runtime:      22.51 gradcal_time:       0.69 optimize_time:      15.20   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.00 -2.1862312963298227 HF_ene: -2.1664914657500027 total_runtime:      23.74 gradcal_time:       0.73 optimize_time:      15.75   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.05 -2.1781847441453581 HF_ene: -2.1553158616763888 total_runtime:      25.76 gradcal_time:       0.80 optimize_time:      18.09   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.10 -2.1683056685633457 HF_ene: -2.1418804337842081 total_runtime:      27.03 gradcal_time:       0.76 optimize_time:      18.89   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.15 -2.1572700433352119 HF_ene: -2.1268115859777685 total_runtime:      28.70 gradcal_time:       0.79 optimize_time:      20.45   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.20 -2.1455777694419140 HF_ene: -2.1105910340511089 total_runtime:      29.87 gradcal_time:       0.80 optimize_time:      21.63   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.25 -2.1335833250008758 HF_ene: -2.0935906044656232 total_runtime:      28.34 gradcal_time:       0.80 optimize_time:      20.07   11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.30 -2.1215328385229650 HF_ene: -2.0760984105244749 total_runtime:      40.03 gradcal_time:       0.88 optimize_time:      31.56   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+
+1.35 -2.1095930330842494 HF_ene: -2.0583386433214734 total_runtime:      43.28 gradcal_time:       0.86 optimize_time:      34.82   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+
+1.40 -2.0978888982100026 HF_ene: -2.0404864896353621 total_runtime:      42.95 gradcal_time:       0.78 optimize_time:      36.01   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.45 -2.0865174759068181 HF_ene: -2.0226792735623005 total_runtime:      48.24 gradcal_time:       0.86 optimize_time:      39.90   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.50 -2.0755585178974032 HF_ene: -2.0050246991961234 total_runtime:      50.08 gradcal_time:       0.87 optimize_time:      41.48   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.55 -2.0650780536949003 HF_ene: -1.9876069363802096 total_runtime:      51.77 gradcal_time:       0.88 optimize_time:      43.15   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.60 -2.0551291154485791 HF_ene: -1.9704911670522556 total_runtime:      50.98 gradcal_time:       0.86 optimize_time:      42.43   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.65 -2.0457517242127259 HF_ene: -1.9537270726845484 total_runtime:      49.49 gradcal_time:       0.82 optimize_time:      41.98   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.70 -2.0369731083763636 HF_ene: -1.9373516049293884 total_runtime:      59.36 gradcal_time:       0.87 optimize_time:      50.75   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.75 -2.0288082820402913 HF_ene: -1.9213912622131231 total_runtime:      61.48 gradcal_time:       0.85 optimize_time:      52.89   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.80 -2.0212612076648755 HF_ene: -1.9058640066646892 total_runtime:      61.97 gradcal_time:       0.84 optimize_time:      53.33   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.85 -2.0143261277993330 HF_ene: -1.8907808984072771 total_runtime:      60.09 gradcal_time:       0.81 optimize_time:      52.64   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.90 -2.0079890709979296 HF_ene: -1.8761474909072633 total_runtime:      77.87 gradcal_time:       0.86 optimize_time:      69.85   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+1.95 -2.0022293498603689 HF_ene: -1.8619650137722350 total_runtime:      81.36 gradcal_time:       0.87 optimize_time:      72.73   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.00 -1.9970209912100292 HF_ene: -1.8482313619130282 total_runtime:      78.22 gradcal_time:       0.82 optimize_time:      69.64   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.05 -1.9923340484453831 HF_ene: -1.8349419081175342 total_runtime:     113.39 gradcal_time:       0.88 optimize_time:     104.47   13 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.10 -1.9881357880257946 HF_ene: -1.8220901569019161 total_runtime:      79.93 gradcal_time:       0.86 optimize_time:      71.22   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.15 -1.9843917456173390 HF_ene: -1.8096682590302149 total_runtime:      86.31 gradcal_time:       0.85 optimize_time:      77.60   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.20 -1.9810666517574236 HF_ene: -1.7976674071366694 total_runtime:      85.66 gradcal_time:       0.78 optimize_time:      78.42   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.25 -1.9781252336511592 HF_ene: -1.7860781329571864 total_runtime:     115.66 gradcal_time:       0.93 optimize_time:     106.67   13 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.30 -1.9755328791180353 HF_ene: -1.7748905257595666 total_runtime:     122.47 gradcal_time:       0.94 optimize_time:     113.47   13 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.35 -1.9732561810943106 HF_ene: -1.7640943898634061 total_runtime:     125.92 gradcal_time:       0.90 optimize_time:     116.98   13 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.40 -1.9712633543132301 HF_ene: -1.7536793569236462 total_runtime:     126.02 gradcal_time:       0.93 optimize_time:     117.05   13 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.45 -1.9695245261997587 HF_ene: -1.7436349661475234 total_runtime:     101.27 gradcal_time:       0.83 optimize_time:      92.58   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.50 -1.9680119419361974 HF_ene: -1.7339507230060702 total_runtime:     108.52 gradcal_time:       0.87 optimize_time:      99.74   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.55 -1.9667000344104968 HF_ene: -1.7246161444421237 total_runtime:     140.73 gradcal_time:       0.93 optimize_time:     131.71   13 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.60 -1.9655654710579111 HF_ene: -1.7156207962029115 total_runtime:     139.24 gradcal_time:       0.94 optimize_time:     130.13   13 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.65 -1.9645870970672823 HF_ene: -1.7069543258478856 total_runtime:     145.87 gradcal_time:       0.94 optimize_time:     136.89   13 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.70 -1.9637458566521360 HF_ene: -1.6986064932894682 total_runtime:     144.54 gradcal_time:       0.93 optimize_time:     135.53   13 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.75 -1.9630246757454954 HF_ene: -1.6905671994619043 total_runtime:     118.47 gradcal_time:       0.87 optimize_time:     109.72   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.80 -1.9624083283444713 HF_ene: -1.6828265128832565 total_runtime:     115.89 gradcal_time:       0.81 optimize_time:     107.19   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.85 -1.9618832920749534 HF_ene: -1.6753746934397924 total_runtime:     121.47 gradcal_time:       0.87 optimize_time:     112.77   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.90 -1.9614376009546508 HF_ene: -1.6682022126081155 total_runtime:     114.26 gradcal_time:       0.85 optimize_time:     105.46   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+2.95 -1.9610607123340931 HF_ene: -1.6612997694541001 total_runtime:     124.95 gradcal_time:       0.86 optimize_time:     116.16   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+3.00 -1.9607433364422706 HF_ene: -1.6546583019895234 total_runtime:     121.97 gradcal_time:       0.82 optimize_time:     113.35   12 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 
+
+ ------------------------------ 

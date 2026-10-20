@@ -1,7 +1,7 @@
 {
     "BOND_LENGTH": {
-        "r_ini": 2.1,
-        "r_final": 2.5
+        "r_ini": 1.5,
+        "r_final": 2.0
     },
     "STEP": {
         "step": 0.1
@@ -21,7 +21,7 @@
         "basis": "ccpvdz"
     },
     "MOLECULE": {
-        "molecule": "H6",
+        "molecule": "N2",
         "spin": 0
     },
     "NUM_of_ORBITALS": {
@@ -35,6 +35,6 @@
     },
 
     "ORBITAL": {
-        "orbital": "hf"
+        "orbital": "obmp2"
     }
 }
