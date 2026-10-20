@@ -92,12 +92,15 @@ def run_fci_plain(myrhf, n_ao, nelec):
 
 
 
-def h_chain_atoms(n_atoms, r):
-    return '; '.join(f'H 0 0 {k * r}' for k in range(n_atoms))
+def h2o_atoms(r, angle_deg=104.5):
+    half = np.radians(angle_deg / 2.0)
+    return (f"O 0.0 0.0 0.0; " 
+            f"H 0.0 {r * np.sin(half)} {r * np.cos(half)}; "
+            f"H 0.0 {-r * np.sin(half)} {r * np.cos(half)}")
 
 
-def run_one_r(r, n_atoms, basis):
-    mol = gto.M(atom=h_chain_atoms(n_atoms, r), basis=basis, verbose=0)
+def run_one_r(r, basis):
+    mol = gto.M(atom=h2o_atoms(r), basis=basis, verbose=0)
     myrhf = scf.RHF(mol).run()
     n_ao = mol.nao_nr()
     nelec = mol.nelectron
@@ -123,27 +126,27 @@ def run_one_r(r, n_atoms, basis):
 # ==================== MAIN ====================
 
 if __name__ == '__main__':
-    N_ATOMS = 6
+    MOLECULE = 'H2O'
     BASIS = '6-31g'
-    R_MIN, R_MAX, R_STEP = 0.5, 3.0, 0.1
-    OUT_DIR = 'H6_NO'
+    R_MIN, R_MAX, R_STEP = 0.7, 2.0, 0.1  
+    OUT_DIR = 'H2O_NO'
     os.makedirs(OUT_DIR, exist_ok=True)
 
     r_grid = np.round(np.arange(R_MIN, R_MAX + R_STEP / 2, R_STEP), 4)
-    out_main = os.path.join(OUT_DIR, f'H{N_ATOMS}_{BASIS}_NO.txt')
-    out_occ = os.path.join(OUT_DIR, f'H{N_ATOMS}_{BASIS}_NO_occupations.txt')
+    out_main = os.path.join(OUT_DIR, f'{MOLECULE}_{BASIS}_NO.txt')
+    out_occ = os.path.join(OUT_DIR, f'{MOLECULE}_{BASIS}_NO_occupations.txt')
 
-    header = (f"# H{N_ATOMS} chain, basis {BASIS}\n"
+    header = (f"# {MOLECULE}, basis {BASIS}\n"
               f"# r(Ang)   E_HF(au)            E_FCI(au)           E_NO-FCI(au)"
               f"        dE(NO-FCI)[mHa]    status\n")
     with open(out_main, 'w') as f_main, open(out_occ, 'w') as f_occ:
         f_main.write(header)
-        f_occ.write(f"# H{N_ATOMS} chain, basis {BASIS}: NO occupations (sorted)\n")
+        f_occ.write(f"# {MOLECULE}, basis {BASIS}: NO occupations (sorted)\n")
 
         for r in r_grid:
             print(f'\n===== r = {r:.2f} =====')
             try:
-                res = run_one_r(r, N_ATOMS, BASIS)
+                res = run_one_r(r, BASIS)
                 if r == r_grid[0]:
                     print(f"n_AO = {res['n_ao']}, nelec = {res['nelec']}")
                 de = res['e_no'] - res['e_fci']

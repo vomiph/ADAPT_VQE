@@ -21,7 +21,7 @@
         "basis": "ccpvdz"
     },
     "MOLECULE": {
-        "molecule": "N2",
+        "molecule": "H2O",
         "spin": 0
     },
     "NUM_of_ORBITALS": {
