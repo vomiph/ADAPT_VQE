@@ -266,7 +266,7 @@ for r in r_array:
 
     # Sắp thứ tự downfold: [inact occ | act occ | act vir | ext]
     ordi = order_no_for_downfold(myrhf, info)
-    order = ordi['order']
+    order = np.asarray(ordi['order'], dtype=int)
     nocc = obmp2.nocc
     print("order =", order)
     print("nact =", ordi['nact'], "| nocc_act =", ordi['nocc_act'],
@@ -277,14 +277,20 @@ for r in r_array:
     # Hoán vị tensor NO sang thứ tự downfold (sau rotate)
     perm = permute_rotated_for_downfold(rotated_dict, order, nocc)
 
-    # Cact: khối active (AO x nact) theo đúng thứ tự downfold, dùng cho SQ Hamiltonian
-    Cact = ordi['Cact']
-    print("Cact shape =", Cact.shape, "| caslist_no =", info['caslist_no'])
+    # C_full: ma trận VUÔNG (AO x nmo) theo thứ tự downfold -> đưa vào OBMP2_downfold
+    C_full = ordi['C']
+    # C_act: chỉ khối active (AO x nact) -> đưa vào SQ_Hamiltonian (h1 có kích thước nact x nact)
+    C_act = ordi['Cact']
+    assert C_full.shape[0] == C_full.shape[1], "C_full phải là ma trận vuông"
+    assert C_act.shape == (C_full.shape[0], ordi['nact']), "C_act phải có đúng nact cột"
+    print("C_full shape =", C_full.shape, "(vuông, dùng cho downfold)")
+    print("C_act shape  =", C_act.shape, "(chỉ active, dùng cho SQ_Hamiltonian)")
+    print("caslist_no =", info['caslist_no'])
 
     # ============================== DOWNFOLD ==============================
     print("Downfold starts")
     robact = OBMP2_downfold(myrhf, nact=ordi['nact'], nocc_act=ordi['nocc_act'])
-    robact.mo_coeff = ordi['C']
+    robact.mo_coeff = C_full
     robact.mo_energy = perm['mo_energy']
     robact.c1 = perm['c1']
     robact.fock_hf = perm['fock_hf']
@@ -306,8 +312,9 @@ for r in r_array:
     mf = scf.RHF(mol).run()
     S = mf.get_ovlp()
 
+    assert h1.shape[0] == C_act.shape[1], "h1 phải có kích thước nact x nact"
     sq_ham = pyscf_helper.SQ_Hamiltonian()
-    sq_ham.init(h1, h2, Cact, S)
+    sq_ham.init(h1, h2, C_act, S)
     hf_ene = ene_inact + sq_ham.energy_of_determinant(range(nelec[0]), range(nelec[1]))
     print("Reference Energy: %12.8f" % hf_ene)
 
