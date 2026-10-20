@@ -6,6 +6,29 @@ Trọng số W[i,j] = |c_{canon i, NO j}|^2 (cột NO biểu diễn theo canonic
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
+import numpy as np
+
+
+def order_no_for_downfold(mf, info, occ_thresh=1.0):
+    """
+    Sắp NO theo thứ tự [inact occ | act occ | act vir | ext] và trả về
+    ma trận hệ số vuông đầy đủ (AO x nmo) cùng vị trí của vùng active.
+    """
+    noon, nomo, no_active = info['noon'], info['nomo'], info['no_active']
+    nmo = nomo.shape[0]
+
+    act_occ = [j for j in no_active if noon[j] > occ_thresh]
+    act_vir = [j for j in no_active if noon[j] <= occ_thresh]
+    inact = [j for j in range(nmo) if noon[j] > occ_thresh and j not in no_active]
+    ext = [j for j in range(nmo) if noon[j] <= occ_thresh and j not in no_active]
+
+    order = inact + act_occ + act_vir + ext
+    C_full = mf.mo_coeff @ nomo[:, order]          # vuông: AO x nmo
+
+    n_inact, nact = len(inact), len(no_active)
+    return dict(C=C_full, order=order,
+                n_inact=n_inact, nact=nact, nocc_act=len(act_occ),
+                Cact=C_full[:, n_inact:n_inact + nact])   # chỉ để kiểm tra
 
 def compute_natural_orbitals(obmp2):
     rdm1 = obmp2.make_rdm1()
