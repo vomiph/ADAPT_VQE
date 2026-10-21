@@ -18,7 +18,7 @@
         "maxiter": 200
     },
     "BASIS": {
-        "basis": "ccpvdz"
+        "basis": "6-31g"
     },
     "MOLECULE": {
         "molecule": "H2O",
