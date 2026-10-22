@@ -1,6 +1,6 @@
 {
     "BOND_LENGTH": {
-        "r_ini": 1.5,
+        "r_ini": 0.5,
         "r_final": 2.0
     },
     "STEP": {
@@ -21,7 +21,7 @@
         "basis": "6-31g"
     },
     "MOLECULE": {
-        "molecule": "H2O",
+        "molecule": "H6",
         "spin": 0
     },
     "NUM_of_ORBITALS": {
@@ -36,5 +36,17 @@
 
     "ORBITAL": {
         "orbital": "obmp2"
+    },
+    
+    "SELECTION": {
+    "grad": true,
+    "proj1": true,
+    "fock": true,
+    "exact": true,
+    "pool": "SD",
+    "hot_start": true,
+    "energy_source": "active_fock",
+    "proj1_energy_source": "obmp2",
+    "diag": true
     }
 }

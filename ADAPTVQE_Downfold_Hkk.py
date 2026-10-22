@@ -180,7 +180,7 @@ folder_name = ""
 
 n_atoms, folder_name, H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2, H2O = minor.pick(molecule)
 
-folder_name += "_DF_Proj1"
+folder_name += "_DF_Hkk"
 os.makedirs(folder_name, exist_ok=True)
 
 num_points = int(round((r_final - r_ini) / step)) + 1

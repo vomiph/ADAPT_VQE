@@ -1,0 +1,11 @@
+
+1.50 -1.0473945118885921 HF_ene: -1.0074423136678101 total_runtime:       0.49 gradcal_time:       0.01 optimize_time:       0.11    2 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: proj1_GSD_obmp2 FCI_active: -1.0473945118885921 err_FCI: 0.000000e+00 
+
+1.60 -1.0363811987402791 HF_ene: -0.9890984851991920 total_runtime:       0.45 gradcal_time:       0.01 optimize_time:       0.11    2 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: proj1_GSD_obmp2 FCI_active: -1.0363811987402793 err_FCI: 2.220446e-16 
+
+1.70 -1.0268576642318767 HF_ene: -0.9716939874463180 total_runtime:       0.45 gradcal_time:       0.01 optimize_time:       0.11    2 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: proj1_GSD_obmp2 FCI_active: -1.0268576642318770 err_FCI: 2.220446e-16 
+
+1.80 -1.0187614749246230 HF_ene: -0.9552560069779223 total_runtime:       0.46 gradcal_time:       0.01 optimize_time:       0.11    2 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: proj1_GSD_obmp2 FCI_active: -1.0187614749246257 err_FCI: 2.664535e-15 
+
+1.90 -1.0119820368434915 HF_ene: -0.9397917256946118 total_runtime:       0.46 gradcal_time:       0.01 optimize_time:       0.12    2 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: proj1_GSD_obmp2 FCI_active: -1.0119820368435244 err_FCI: 3.286260e-14 
+
