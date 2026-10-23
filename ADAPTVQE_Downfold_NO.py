@@ -75,7 +75,7 @@ def get_params(params):
     gtol = params['gtol']
     ftol = params['ftol']
     xtol = params['xtol']
-    return (r_final, r_ini, step, theta_thresh, param_thresh, adapt_maxiter, basis,
+    return (r_final, r_ini, step, theta_thresh, adapt_thresh, param_thresh, adapt_maxiter, basis,
             molecule, openshell, n_orbital, spin, ini_pyscf_dm, orbital, gtol, ftol, xtol)
 
 
@@ -341,7 +341,7 @@ for r in r_array:
         print(" State %4i: %12.8f au  <S2>: %12.8f" % (ei, e[ei] + ene_inact, S2))
 
     fermi_ham += FermionOperator((), ene_inact)
-    pyscf.tools.molden.from_mo(mol, "full.molden", sq_ham.C)
+    pyscf.tools.molden.from_mo(mol, f"{folder_name}/{molecule}_geometry_r{r:.2f}.molden", sq_ham.C)
 
     pool = operator_pools.singlet_GSD()
     pool.init(n_orbital, num_elec_a, num_elec_b, n_orbital - num_elec_a, n_orbital - num_elec_b)
