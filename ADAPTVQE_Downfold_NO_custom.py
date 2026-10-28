@@ -110,8 +110,7 @@ def get_params(params):
     gtol = params['gtol']
     ftol = params['ftol']
     xtol = params['xtol']
-    return (r_final, r_ini, step, theta_thresh, adapt_thresh, param_thresh, adapt_maxiter, basis,
-            molecule, openshell, n_orbital, spin, ini_pyscf_dm, orbital, gtol, ftol, xtol)
+    return r_final, r_ini, step, adapt_thresh, param_thresh, adapt_maxiter, basis, molecule, openshell, n_orbital, spin, ini_pyscf_dm, orbital, gtol, ftol, xtol
 
 r_final, r_ini, step, adapt_thresh, param_thresh, adapt_maxiter, basis, molecule, openshell, n_orbital, spin, ini_pyscf_dm, orbital, gtol, ftol, xtol = get_params(params)
 

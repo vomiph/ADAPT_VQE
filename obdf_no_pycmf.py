@@ -209,20 +209,17 @@ if __name__ == '__main__':
         print('NO occupations:', np.round(n, 4))
 
         # canonical OBMP2 orbitals (before NO rotation) -> folder {molecule}
-<<<<<<< HEAD
+
         mo_molden_path = os.path.join(mo_dir, f'{molecule}_MO_orbitals_r{r:.2f}.molden')
-=======
         mo_molden_path = os.path.join(mo_dir, f'{molecule}_MO_orbitals_{basis}_r{r:.2f}.molden')
->>>>>>> 71de6bf (update)
+
         write_molden_mo(mol, robmp, fname=mo_molden_path)
         print(f'Written: {mo_molden_path}')
 
-        # NO molden file goes in the same folder as the output .txt
-<<<<<<< HEAD
+
         molden_path = os.path.join(out_dir, f'{molecule}_NO_orbitals_r{r:.2f}.molden')
-=======
         molden_path = os.path.join(out_dir, f'{molecule}_NO_orbitals_{basis}_r{r:.2f}.molden')
->>>>>>> 71de6bf (update)
+
         write_molden(mol, robmp, n, U, fname=molden_path)
         print(f'Written: {molden_path}')
 

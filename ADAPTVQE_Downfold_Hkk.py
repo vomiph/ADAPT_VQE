@@ -12,18 +12,27 @@ tren CUNG he, CUNG active space:
 Can co cung thu muc:  hkk_selection.py, vqe_methods_hkk.py  (va vqe_methods_proj1.py
 neu chay che do proj1), operator_pools.py, pyscf_helper.py, tVQE.py, minor_helper.py.
 
-Cach chon che do (uu tien: dong lenh > ADAPT_INPUT.json muc "SELECTION" > mac dinh):
+Cach chon scheme (khong can terminal): trong ADAPT_INPUT.json them muc "SELECTION",
+dat scheme nao muon chay = true (bat nhieu scheme -> chay lan luot tat ca o moi diem r,
+dung chung 1 lan OBMP2 + downfolding):
 
-  python ADAPTVQE_Downfold_Proj1.py --mode grad
-  python ADAPTVQE_Downfold_Proj1.py --mode proj1
-  python ADAPTVQE_Downfold_Proj1.py --mode fock  --pool SD
-  python ADAPTVQE_Downfold_Proj1.py --mode exact --pool SD --diag
+  "SELECTION": {
+      "grad":  false,
+      "proj1": false,
+      "fock":  true,
+      "exact": false,
+      "pool": "SD",                  # tuy chon: "SD" | "GSD" (fock luon bi ep ve SD)
+      "hot_start": true,             # tuy chon: ap dung cho fock / exact
+      "energy_source": "active_fock",# tuy chon: nguon epsilon cho fock: "active_fock" | "obmp2"
+      "proj1_energy_source": "obmp2",# tuy chon: nguon epsilon cho proj1
+      "diag": false                  # tuy chon: ghi Spearman moi vong (chi nen bat voi he nho)
+  }
 
-Vi du muc tuy chon trong ADAPT_INPUT.json (khong bat buoc):
-  "SELECTION": {"select_mode": "fock", "pool": "SD", "hot_start": true,
-                "energy_source": "active_fock", "diag": false}
+Dong lenh (tuy chon, ghi de JSON):  --mode {grad,proj1,fock,exact} --pool {SD,GSD}
+  --hot-start {on,off} --energy-source {active_fock,obmp2} --diag
+  (--mode chay DUNG 1 scheme va bo qua cac co true/false trong JSON)
 
-Ten file ket qua co them hau to <mode>_<pool>... nen cac lan chay khong ghi de nhau.
+Ten file ket qua co them hau to <mode>_<pool>... nen cac scheme khong ghi de nhau.
 Cac cot moi (mode, sai so so voi FCI cua active space) nam CUOI moi dong, de khong
 lam hong cac script ve do thi dang doc cac cot cu.
 """
@@ -122,37 +131,77 @@ def pick(cli_val, key, default):
     return cli_val if cli_val is not None else params.get(key, default)
 
 
-select_mode = pick(cli.mode, 'select_mode', 'exact')
-if select_mode == 'plain':
-    select_mode = 'grad'
+MODE_KEYS = ['grad', 'proj1', 'fock', 'exact']
 
-# fock can pool occ->vir (SD); cac che do con lai mac dinh dung GSD nhu proj1 cu
-pool_type = pick(cli.pool, 'pool', 'SD' if select_mode == 'fock' else 'GSD')
-if select_mode == 'fock' and pool_type != 'SD':
-    print("WARNING: che do 'fock' chi dung duoc voi pool SD (occ->vir). Doi sang SD.")
-    pool_type = 'SD'
 
-if cli.hot_start is not None:
-    hot_start = (cli.hot_start == 'on')
+def as_bool(x):
+    if isinstance(x, str):
+        return x.strip().lower() in ('true', '1', 'yes', 'on')
+    return bool(x)
+
+
+# --- scheme nao duoc chay ---
+if cli.mode is not None:
+    selected = ['grad' if cli.mode == 'plain' else cli.mode]
 else:
-    hot_start = bool(params.get('hot_start', select_mode in ('exact', 'fock')))
+    selected = [m for m in MODE_KEYS if as_bool(params.get(m, False))]
+    if not selected and 'select_mode' in params:          # tuong thich kieu cu
+        sm = params['select_mode']
+        selected = ['grad' if sm == 'plain' else sm]
+if not selected:
+    print("ERROR: chua chon scheme nao. Trong ADAPT_INPUT.json, muc \"SELECTION\", dat it nhat mot trong "
+          "'grad', 'proj1', 'fock', 'exact' = true (hoac dung --mode).")
+    sys.exit(1)
+for m in selected:
+    if m not in MODE_KEYS:
+        print(f"ERROR: scheme '{m}' khong hop le. Chon trong {MODE_KEYS}.")
+        sys.exit(1)
 
-# Nguon nang luong orbital cho 'fock' va 'proj1'
-#   active_fock : duong cheo Fock cua chinh H_OBDF dang giai (h1_eff + J/K orbital active bi chiem)
-#   obmp2       : obmp2.mo_energy[active_space]  (cach cu cua proj1)
-energy_source = pick(cli.energy_source, 'energy_source', 'obmp2' if select_mode == 'proj1' else 'active_fock')
-want_diag = bool(cli.diag or params.get('diag', False))
+# --- cau hinh chung ---
+# fock can pool occ->vir (SD). Neu co fock thi mac dinh moi scheme dung SD de so sanh cung pool.
+global_pool = pick(cli.pool, 'pool', 'SD' if 'fock' in selected else 'GSD')
+if cli.hot_start is not None:
+    hot_user = (cli.hot_start == 'on')
+elif params.get('hot_start', None) is not None:
+    hot_user = as_bool(params['hot_start'])
+else:
+    hot_user = None
+fock_source = pick(cli.energy_source, 'energy_source', 'active_fock')
+proj1_source = params.get('proj1_energy_source', 'obmp2')
+want_diag = bool(cli.diag or as_bool(params.get('diag', False)))
 
-tag = f"{select_mode}_{pool_type}"
-if select_mode in ('fock', 'proj1'):
-    tag += f"_{energy_source}"
-if select_mode in ('fock', 'exact') and hot_start:
-    tag += "_hot"
+
+def make_cfg(mode):
+    """Cau hinh cho tung scheme.
+    Nguon epsilon:  active_fock = duong cheo Fock cua H_OBDF (h1_eff + J/K orbital active bi chiem)
+                    obmp2       = obmp2.mo_energy[active_space]  (cach cu cua proj1)"""
+    pool_type = global_pool
+    if mode == 'fock' and pool_type != 'SD':
+        print("WARNING: scheme 'fock' chi dung duoc voi pool SD (occ->vir). Doi sang SD.")
+        pool_type = 'SD'
+    hot = (hot_user if hot_user is not None else True) if mode in ('fock', 'exact') else False
+    if mode == 'fock':
+        es = fock_source
+    elif mode == 'proj1':
+        es = proj1_source
+    else:
+        es = 'n/a'
+    tag = f"{mode}_{pool_type}"
+    if mode in ('fock', 'proj1'):
+        tag += f"_{es}"
+    if mode in ('fock', 'exact') and hot:
+        tag += "_hot"
+    return dict(mode=mode, pool_type=pool_type, hot_start=hot, energy_source=es, tag=tag)
+
+
+CFGS = [make_cfg(m) for m in selected]
 
 print("=" * 80)
-print(f"SELECTION MODE: {select_mode} | pool: {pool_type} | hot_start: {hot_start} | "
-      f"energy_source: {energy_source} | diag: {want_diag}")
-print(f"RUN TAG: {tag}")
+print("CAC SCHEME SE CHAY (lan luot o moi diem r):")
+for c in CFGS:
+    print(f"  - {c['tag']:<40s} pool={c['pool_type']:<3s} hot_start={c['hot_start']!s:<5s} "
+          f"energy_source={c['energy_source']}")
+print(f"diag: {want_diag}")
 print("=" * 80)
 
 # Mot so initial guess khac nhu 'atom', 'minao', 'hcore', '1e'...
@@ -163,6 +212,7 @@ mol.basis = basis
 mol.spin = spin
 mol.max_memory = 10000
 print("mol.max_memory =", mol.max_memory)
+print(f"Basis: {basis}")
 
 H2 = False
 H4 = False
@@ -245,6 +295,8 @@ def build_spin_energies(h1, h2, nocc, n_orb, e_det_ref, obmp2_energies, source, 
 # --------------------------------------------------------------------------------------
 #  Vong lap theo do dai lien ket
 # --------------------------------------------------------------------------------------
+written_paths = []
+
 for r in r_array:
   print(f"Bondlength: {r}")
   print(f"ADAPT Norm convergence threshold: {adapt_thresh}")
@@ -283,10 +335,6 @@ for r in r_array:
     raise ValueError(f"Unsupported molecule: {molecule}")
 
   mol.build()
-
-  OUTPUTFILE, OUTPUTPATH = tenfile(folder_name, tag)
-  with open(OUTPUTPATH, "a") as f:
-    f.write('\n')
 
   n_act = [n_orbital, n_orbital]    # Closed shell -> spin a = spin b
   if N2:
@@ -413,66 +461,84 @@ for r in r_array:
   fermi_ham += FermionOperator((), ene_inact)
   pyscf.tools.molden.from_mo(mol, "full.molden", sq_ham.C)
 
-  # ---------------- Pool ----------------
-  if pool_type == 'SD':
-      pool = operator_pools.singlet_SD()
-  else:
-      pool = operator_pools.singlet_GSD()
-  pool.init(n_orbital, num_elec_a, num_elec_b, n_orbital - num_elec_a, n_orbital - num_elec_b)
-  print(f"Pool {pool_type}: {pool.n_ops} toan tu")
+  t_setup = time.time() - start      # OBMP2 + downfolding + FCI (dung chung cho moi scheme)
 
-  # ---------------- Nang luong orbital (chi 'fock' va 'proj1' can) ----------------
-  spin_energies = None
-  energy_source_used = 'n/a'
-  if select_mode in ('fock', 'proj1'):
-      spin_energies, energy_source_used = build_spin_energies(
-          h1, h2, num_elec_a, n_orbital, e_det_ref,
-          obmp2.mo_energy[active_space], energy_source, openshell)
-      print(f"spin_energies (nguon: {energy_source_used}):", np.round(spin_energies, 6))
+  for cfg in CFGS:
+      select_mode = cfg['mode']
+      pool_type = cfg['pool_type']
+      hot_start = cfg['hot_start']
+      energy_source = cfg['energy_source']
+      tag = cfg['tag']
+      t_mode0 = time.time()
+      print("-" * 80)
+      print(f"[r = {r}] SCHEME: {tag}")
 
-  adapt_conver = 'norm'
-  random.seed(10)
+      OUTPUTFILE, OUTPUTPATH = tenfile(folder_name, tag)
+      if OUTPUTPATH not in written_paths:
+          written_paths.append(OUTPUTPATH)
+      with open(OUTPUTPATH, "a") as f:
+          f.write('\n')
 
-  diag_file = None
-  if want_diag and select_mode in ('grad', 'fock', 'exact'):
-      diag_file = os.path.join(folder_name, f"rank_diag_{molecule}_{tag}_r{r:.2f}.txt")
-      if os.path.exists(diag_file):
-          os.remove(diag_file)
-
-  psi4_name = "psi4_%12.12f" % random.random()
-  try:
-      if select_mode == 'proj1':
-          import vqe_methods_proj1            # baseline cu (chi import khi can)
-          [e, v, params_opt, n_iter_final, gradcal_totaltime, optimize_totaltime] = vqe_methods_proj1.adapt_vqe(
-              fermi_ham, pool, reference_ket, adapt_conver, adapt_thresh,
-              gtol, ftol, xtol, adapt_maxiter,
-              psi4_filename=psi4_name,
-              spin_energies=spin_energies)
+      # ---------------- Pool ----------------
+      if pool_type == 'SD':
+          pool = operator_pools.singlet_SD()
       else:
-          [e, v, params_opt, n_iter_final, gradcal_totaltime, optimize_totaltime] = vqe_methods_hkk.adapt_vqe(
-              fermi_ham, pool, reference_ket, adapt_conver, adapt_thresh,
-              gtol, ftol, xtol, adapt_maxiter,
-              psi4_filename=psi4_name,
-              spin_energies=spin_energies,
-              select_mode=select_mode,
-              hot_start=hot_start,
-              diag_file=diag_file)
-  except NameError:
-      # Loi cu cua adapt_vqe: hoi tu ngay o vong 0 (HF da du tot) -> khong co trial_model
-      print(" ADAPT hoi tu ngay o vong 0: khong them toan tu nao, dung nang luong HF.")
-      e, v, params_opt, n_iter_final = hf_ene, reference_ket.toarray(), [], 0
-      gradcal_totaltime, optimize_totaltime = 0.0, 0.0
+          pool = operator_pools.singlet_GSD()
+      pool.init(n_orbital, num_elec_a, num_elec_b, n_orbital - num_elec_a, n_orbital - num_elec_b)
+      print(f"Pool {pool_type}: {pool.n_ops} toan tu")
 
-  print(" Final ADAPT-VQE energy: %12.15f" % e)
-  print(" <S^2> of final state  : %12.8f" % (v.conj().T.dot(s2.dot(v))[0, 0].real))
-  err_fci = float(e) - e_fci_active
-  print(" FCI (active space)    : %12.15f   error = %.3e Ha (%.4f mHa)" % (e_fci_active, err_fci, err_fci*1e3))
+      # ---------------- Nang luong orbital (chi 'fock' va 'proj1' can) ----------------
+      spin_energies = None
+      energy_source_used = 'n/a'
+      if select_mode in ('fock', 'proj1'):
+          spin_energies, energy_source_used = build_spin_energies(
+              h1, h2, num_elec_a, n_orbital, e_det_ref,
+              obmp2.mo_energy[active_space], energy_source, openshell)
+          print(f"spin_energies (nguon: {energy_source_used}):", np.round(spin_energies, 6))
 
-  end = time.time()
-  elapsed_time = end - start
-  with open(OUTPUTPATH, "a") as f:
-    f.write(f"{r:>4.2f} {e:>10.16f} HF_ene: {hf_ene:>10.16f} total_runtime: {elapsed_time:>10.2f} gradcal_time: {gradcal_totaltime:>10.2f} optimize_time: {optimize_totaltime:>10.2f} {n_iter_final + 1:4d} TotalNorm_threshold: 1e{math.log10(adapt_thresh):.0f} gtol: 1e{math.log10(gtol):.0f}  ftol: 1e{math.log10(ftol):.0f}  xtol: 1e{math.log10(xtol):.0f} "
-            f"mode: {tag} FCI_active: {e_fci_active:>10.16f} err_FCI: {err_fci:.6e} \n")
+      adapt_conver = 'norm'
+      random.seed(10)
 
-with open(OUTPUTPATH, "a") as f:
-  f.write('\n ------------------------------ \n')
+      diag_file = None
+      if want_diag and select_mode in ('grad', 'fock', 'exact'):
+          diag_file = os.path.join(folder_name, f"rank_diag_{molecule}_{tag}_r{r:.2f}.txt")
+          if os.path.exists(diag_file):
+              os.remove(diag_file)
+
+      psi4_name = "psi4_%12.12f" % random.random()
+      try:
+          if select_mode == 'proj1':
+              import vqe_methods_proj1            # baseline cu (chi import khi can)
+              [e, v, params_opt, n_iter_final, gradcal_totaltime, optimize_totaltime] = vqe_methods_proj1.adapt_vqe(
+                  fermi_ham, pool, reference_ket, adapt_conver, adapt_thresh,
+                  gtol, ftol, xtol, adapt_maxiter,
+                  psi4_filename=psi4_name,
+                  spin_energies=spin_energies)
+          else:
+              [e, v, params_opt, n_iter_final, gradcal_totaltime, optimize_totaltime] = vqe_methods_hkk.adapt_vqe(
+                  fermi_ham, pool, reference_ket, adapt_conver, adapt_thresh,
+                  gtol, ftol, xtol, adapt_maxiter,
+                  psi4_filename=psi4_name,
+                  spin_energies=spin_energies,
+                  select_mode=select_mode,
+                  hot_start=hot_start,
+                  diag_file=diag_file)
+      except UnboundLocalError:
+          # Loi cu cua adapt_vqe: hoi tu ngay o vong 0 (HF da du tot) -> khong co trial_model
+          print(" ADAPT hoi tu ngay o vong 0: khong them toan tu nao, dung nang luong HF.")
+          e, v, params_opt, n_iter_final = hf_ene, reference_ket.toarray(), [], 0
+          gradcal_totaltime, optimize_totaltime = 0.0, 0.0
+
+      print(" Final ADAPT-VQE energy: %12.15f" % e)
+      print(" <S^2> of final state  : %12.8f" % (v.conj().T.dot(s2.dot(v))[0, 0].real))
+      err_fci = float(e) - e_fci_active
+      print(" FCI (active space)    : %12.15f   error = %.3e Ha (%.4f mHa)" % (e_fci_active, err_fci, err_fci*1e3))
+
+      elapsed_time = t_setup + (time.time() - t_mode0)
+      with open(OUTPUTPATH, "a") as f:
+          f.write(f"{r:>4.2f} {e:>10.16f} HF_ene: {hf_ene:>10.16f} total_runtime: {elapsed_time:>10.2f} gradcal_time: {gradcal_totaltime:>10.2f} optimize_time: {optimize_totaltime:>10.2f} {n_iter_final + 1:4d} TotalNorm_threshold: 1e{math.log10(adapt_thresh):.0f} gtol: 1e{math.log10(gtol):.0f}  ftol: 1e{math.log10(ftol):.0f}  xtol: 1e{math.log10(xtol):.0f} "
+                  f"mode: {tag} FCI_active: {e_fci_active:>10.16f} err_FCI: {err_fci:.6e} \n")
+
+for _path in written_paths:
+  with open(_path, "a") as f:
+    f.write('\n ------------------------------ \n')
