@@ -1,1 +1,19 @@
 
+1.00 -3.3089201585999137 HF_ene: -3.2632537593621134 total_runtime:    6148.29 gradcal_time:     118.45 optimize_time:    5919.91   62 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: grad_GSD FCI_active: -3.3089228322028204 err_FCI: 2.673603e-06 
+
+1.10 -3.2861500214013621 HF_ene: -3.2287703816775419 total_runtime:    8178.15 gradcal_time:     124.05 optimize_time:    7935.74   63 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: grad_GSD FCI_active: -3.2861524745693211 err_FCI: 2.453168e-06 
+
+1.20 -3.2540782293587833 HF_ene: -3.1827528893667392 total_runtime:   10064.83 gradcal_time:     135.07 optimize_time:    9801.99   68 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: grad_GSD FCI_active: -3.2540812862792956 err_FCI: 3.056921e-06 
+
+1.30 -3.2181771006827078 HF_ene: -3.1314401388100981 total_runtime:   11392.01 gradcal_time:     126.51 optimize_time:   11139.81   68 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: grad_GSD FCI_active: -3.2181785390660673 err_FCI: 1.438383e-06 
+
+1.40 -3.1817894051610693 HF_ene: -3.0783053142350250 total_runtime:   14048.31 gradcal_time:     136.54 optimize_time:   13775.83   72 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: grad_GSD FCI_active: -3.1817906519285835 err_FCI: 1.246768e-06 
+
+1.50 -3.1469772804436866 HF_ene: -3.0252179687122993 total_runtime:   18892.65 gradcal_time:     144.62 optimize_time:   18596.71   76 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: grad_GSD FCI_active: -3.1469783839680323 err_FCI: 1.103524e-06 
+
+1.60 -3.1149504662663694 HF_ene: -2.9731902798708778 total_runtime:   23876.03 gradcal_time:     145.86 optimize_time:   23570.05   80 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: grad_GSD FCI_active: -3.1149515389941471 err_FCI: 1.072728e-06 
+
+1.70 -3.0863581343366411 HF_ene: -2.9227923379180005 total_runtime:   27002.36 gradcal_time:     158.98 optimize_time:   26668.91   83 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: grad_GSD FCI_active: -3.0863587421716465 err_FCI: 6.078350e-07 
+
+1.80 -3.0614642235431706 HF_ene: -2.8743731042470526 total_runtime:   35548.24 gradcal_time:     232.79 optimize_time:   35116.84   89 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: grad_GSD FCI_active: -3.0614651181957746 err_FCI: 8.946526e-07 
+

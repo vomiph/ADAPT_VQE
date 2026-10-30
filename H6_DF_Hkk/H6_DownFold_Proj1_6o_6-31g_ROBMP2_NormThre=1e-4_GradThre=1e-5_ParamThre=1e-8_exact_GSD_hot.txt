@@ -1,2 +1,4 @@
 
 
+1.00 -3.3089218867585117 HF_ene: -3.2632537593621116 total_runtime:   35330.70 gradcal_time:     186.40 optimize_time:   34933.04   90 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: exact_GSD_hot FCI_active: -3.3089228322028088 err_FCI: 9.454443e-07 
+
