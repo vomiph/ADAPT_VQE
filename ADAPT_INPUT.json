@@ -1,7 +1,7 @@
 {
     "BOND_LENGTH": {
-        "r_ini": 1.0,
-        "r_final": 2.0
+        "r_ini": 2.1,
+        "r_final": 2.5
     },
     "STEP": {
         "step": 0.1
@@ -39,8 +39,8 @@
     },
 
     "SELECTION": {
-        "grad": true,
-        "proj1": false,
+        "grad": false,
+        "proj1": true,
         "fock": false,
         "exact": false,
         "pool": "GSD",

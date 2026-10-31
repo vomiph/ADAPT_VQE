@@ -189,8 +189,8 @@ def make_cfg(mode):
     tag = f"{mode}_{pool_type}"
     if mode in ('fock', 'proj1'):
         tag += f"_{es}"
-    if mode in ('fock', 'exact') and hot:
-        tag += "_hot"
+    if mode in ('fock', 'exact'):
+        tag += "_hot" if hot else "_cold"
     return dict(mode=mode, pool_type=pool_type, hot_start=hot, energy_source=es, tag=tag)
 
 
@@ -213,6 +213,9 @@ mol.spin = spin
 mol.max_memory = 10000
 print("mol.max_memory =", mol.max_memory)
 print(f"Basis: {basis}")
+# Hot-start chi co nghia voi 'fock' va 'exact' (hai scheme nay dung chung 1 gia tri)
+_hs = [c['hot_start'] for c in CFGS if c['mode'] in ('fock', 'exact')]
+print(f"Hot-Start: {_hs[0] if _hs else 'N/A (grad/proj1 khong dung hot start)'}")
 
 H2 = False
 H4 = False

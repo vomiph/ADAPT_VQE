@@ -19,3 +19,4 @@
 
 1.90 -2.8318960215976445 ref_ene: -2.6579552211866040 total_runtime: 28347.45 gradcal_time:    22.10 optimize_time: 28150.78   84 Norm_threshold: 1e-4 gtol: 1e-5
 
+2.00 -2.8552125097273575 ref_ene: -2.6020477931400996 total_runtime: 30250.74 gradcal_time:    23.27 optimize_time: 30034.82   88 Norm_threshold: 1e-4 gtol: 1e-5

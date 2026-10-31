@@ -1,0 +1,7 @@
+   0 chosen=   48 best_exact=   48 rho(|g|,exact)= 0.9977 rho(mode,exact)= 0.9996
+   1 chosen=   41 best_exact=   41 rho(|g|,exact)= 0.9968 rho(mode,exact)= 0.9994
+   2 chosen=   40 best_exact=   40 rho(|g|,exact)= 0.9976 rho(mode,exact)= 0.9998
+   3 chosen=   28 best_exact=   28 rho(|g|,exact)= 0.9967 rho(mode,exact)= 0.9997
+   4 chosen=   36 best_exact=   36 rho(|g|,exact)= 0.9950 rho(mode,exact)= 0.9997
+   5 chosen=   33 best_exact=   33 rho(|g|,exact)= 0.9959 rho(mode,exact)= 0.9997
+   6 chosen=   17 best_exact=   17 rho(|g|,exact)= 0.9957 rho(mode,exact)= 0.9998

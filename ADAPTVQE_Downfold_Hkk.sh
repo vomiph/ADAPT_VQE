@@ -1,8 +1,8 @@
 #!/bin/bash
 
-#SBATCH --job-name=H6_6-31g ### Job name
-#SBATCH --output=/data/vmphuoc/VQE/H6_DF_Hkk/DF_H6_6-31g_r10_20_norm1e-4_grad1e-5_output.out          ### Standard output file
-#SBATCH --output=/data/vmphuoc/VQE/H6_DF_Hkk/DF_H6_6-31g_r10_20_norm1e-4_grad1e-5_error.err             ### Standard error file
+#SBATCH --job-name=H6Proj1_6-31g_r21_25 ### Job name
+#SBATCH --output=/data/vmphuoc/VQE/H6_DF_Hkk/DF_H6Proj1_6-31g_r21_25_norm1e-4_grad1e-5_output.out          ### Standard output file
+#SBATCH --output=/data/vmphuoc/VQE/H6_DF_Hkk/DF_H6Proj1_6-31g_r21_25_norm1e-4_grad1e-5_error.err             ### Standard error file
 #SBATCH --partition=normal             ### queue
 #SBATCH --nodes=1                     ### Number of nodes
 #SBATCH --ntasks=1                    ### Number of tasks per node 
@@ -15,7 +15,7 @@ INPUT_FILE="/home/vmphuoc/VQE/ADAPTVQE_Downfold_Hkk.py"
 # Ghi output tr?c ti?p ra /data
 OUTPUT_DIR="/data/vmphuoc/VQE/H6_DF_Hkk/$SLURM_JOB_ID"
 mkdir -p $OUTPUT_DIR
-OUTPUT_FILE="$OUTPUT_DIR/DF_H6_6-31g_r10_20_norm1e-4_grad1e-5_result.txt"
+OUTPUT_FILE="$OUTPUT_DIR/DF_H6Proj1_6-31g_r21_25_norm1e-4_grad1e-5_result.txt"
 
 # ====================================================================#
 # LUU Ý: 2 DÒNG COMMAND NÀY LÀ B?T BU?C PH?I CÓ TRONG FILE SUBMIT JOB

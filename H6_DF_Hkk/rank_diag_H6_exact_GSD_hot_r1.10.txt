@@ -46,3 +46,18 @@
   45 chosen=  154 best_exact=  154 rho(|g|,exact)= 0.9038 rho(mode,exact)= 1.0000
   46 chosen=  266 best_exact=  266 rho(|g|,exact)= 0.9068 rho(mode,exact)= 1.0000
   47 chosen=  186 best_exact=  186 rho(|g|,exact)= 0.9027 rho(mode,exact)= 1.0000
+  48 chosen=  297 best_exact=  297 rho(|g|,exact)= 0.8976 rho(mode,exact)= 1.0000
+  49 chosen=  247 best_exact=  247 rho(|g|,exact)= 0.8943 rho(mode,exact)= 1.0000
+  50 chosen=   24 best_exact=   24 rho(|g|,exact)= 0.8960 rho(mode,exact)= 1.0000
+  51 chosen=  309 best_exact=  309 rho(|g|,exact)= 0.8988 rho(mode,exact)= 1.0000
+  52 chosen=  201 best_exact=  201 rho(|g|,exact)= 0.9015 rho(mode,exact)= 1.0000
+  53 chosen=  143 best_exact=  143 rho(|g|,exact)= 0.8920 rho(mode,exact)= 1.0000
+  54 chosen=  252 best_exact=  252 rho(|g|,exact)= 0.8979 rho(mode,exact)= 1.0000
+  55 chosen=  149 best_exact=  149 rho(|g|,exact)= 0.9041 rho(mode,exact)= 1.0000
+  56 chosen=  244 best_exact=  244 rho(|g|,exact)= 0.8948 rho(mode,exact)= 1.0000
+  57 chosen=  223 best_exact=  223 rho(|g|,exact)= 0.8911 rho(mode,exact)= 1.0000
+  58 chosen=   78 best_exact=   78 rho(|g|,exact)= 0.8977 rho(mode,exact)= 1.0000
+  59 chosen=  178 best_exact=  178 rho(|g|,exact)= 0.8994 rho(mode,exact)= 1.0000
+  60 chosen=  289 best_exact=  289 rho(|g|,exact)= 0.8930 rho(mode,exact)= 1.0000
+  61 chosen=   60 best_exact=   60 rho(|g|,exact)= 0.8866 rho(mode,exact)= 1.0000
+  62 chosen=  320 best_exact=  320 rho(|g|,exact)= 0.8990 rho(mode,exact)= 1.0000
