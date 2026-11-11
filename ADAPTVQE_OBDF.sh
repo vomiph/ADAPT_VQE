@@ -11,20 +11,20 @@
 
 start=$(date +%s)
 # input-file/code trong du?ng d?n /home
-INPUT_FILE="/home/vmphuoc/VQE/ADAPTVQE_DownFold.py"
+INPUT_FILE="/home/vmphuoc/VQE/ADAPTVQE_OBDF.py"
 # Ghi output tr?c ti?p ra /data
 OUTPUT_DIR="/data/vmphuoc/VQE/H2O_DF/$SLURM_JOB_ID"
 mkdir -p $OUTPUT_DIR
 OUTPUT_FILE="$OUTPUT_DIR/DF_H2O_r15_20_norm1e-4_grad1e-5_result.txt"
 
 # ====================================================================#
-# LUU Ý: 2 DÒNG COMMAND NÀY LÀ B?T BU?C PH?I CÓ TRONG FILE SUBMIT JOB
+# LUU ï¿½: 2 Dï¿½NG COMMAND Nï¿½Y Lï¿½ B?T BU?C PH?I Cï¿½ TRONG FILE SUBMIT JOB
 # ====================================================================#
 export JOB_SCRATCH_PATH="/scratch/$SLURM_JOB_ID"
 export TMPDIR="$JOB_SCRATCH_PATH"
 # ====================================================================#
 
-#Load các Module nhu bình thu?ng
+#Load cï¿½c Module nhu bï¿½nh thu?ng
 
 module load python3.10
 source ~/venvs3.10/bin/activate
@@ -35,8 +35,8 @@ export OMP_NUM_THREADS=3
 #Compile/run code
 python $INPUT_FILE > $OUTPUT_FILE
 
-echo "Job hoàn t?t."
-echo "Output dã du?c ghi tr?c ti?p vào: $OUTPUT_FILE"
+echo "Job hoï¿½n t?t."
+echo "Output dï¿½ du?c ghi tr?c ti?p vï¿½o: $OUTPUT_FILE"
 
 #Ket thuc dem gio
 end=$(date +%s)
@@ -47,4 +47,4 @@ hours=$((runtime / 3600))
 minutes=$(((runtime % 3600) / 60))
 seconds=$((runtime % 60))
 
-printf "Th?i gian: %02d:%02d:%02d (gi?:phút:giây)\n" $hours $minutes $seconds
+printf "Th?i gian: %02d:%02d:%02d (gi?:phï¿½t:giï¿½y)\n" $hours $minutes $seconds

@@ -11,7 +11,7 @@
 
 start=$(date +%s)
 # input-file/code trong đường dẫn /home
-INPUT_FILE="/home/vmphuoc/VQE/ADAPT_main.py"
+INPUT_FILE="/home/vmphuoc/VQE/ADAPTVQE.py"
 # Ghi output trực tiếp ra /data
 OUTPUT_DIR="/data/vmphuoc/VQE/H4/$SLURM_JOB_ID"
 mkdir -p $OUTPUT_DIR

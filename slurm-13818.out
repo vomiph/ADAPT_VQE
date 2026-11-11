@@ -1,9 +1,0 @@
-Traceback (most recent call last):
-  File "/home/vmphuoc/VQE/ADAPT_main.py", line 24, in <module>
-    import minor_helper as minor
-  File "/home/vmphuoc/VQE/minor_helper.py", line 39, in <module>
-    r_final = params['r_final']
-TypeError: 'NoneType' object is not subscriptable
-Job hoàn tất.
-Output đã được ghi trực tiếp vào: /data/vmphuoc/VQE/H4/13818/H4_8o_RAMenhanced_115_155_result.txt
-Thời gian: 00:00:04 (giờ:phút:giây)
