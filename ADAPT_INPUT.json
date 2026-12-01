@@ -1,10 +1,10 @@
 {
     "BOND_LENGTH": {
-        "r_ini": 2.1,
-        "r_final": 2.5
+        "r_ini": 1.0,
+        "r_final": 2.4
     },
     "STEP": {
-        "step": 0.1
+        "step": 0.2
     },
     "THRESHOLD": {
         "theta_thresh": 0.00001,
@@ -21,7 +21,7 @@
         "basis": "6-31g"
     },
     "MOLECULE": {
-        "molecule": "H6",
+        "molecule": "H4",
         "spin": 0
     },
     "NUM_of_ORBITALS": {
@@ -40,11 +40,11 @@
 
     "SELECTION": {
         "grad": false,
-        "proj1": true,
-        "fock": false,
+        "proj1": false,
+        "fock": true,
         "exact": false,
         "pool": "GSD",
-        "hot_start": true,
+        "hot_start": false,
         "energy_source": "active_fock",
         "proj1_energy_source": "obmp2",
         "diag": true

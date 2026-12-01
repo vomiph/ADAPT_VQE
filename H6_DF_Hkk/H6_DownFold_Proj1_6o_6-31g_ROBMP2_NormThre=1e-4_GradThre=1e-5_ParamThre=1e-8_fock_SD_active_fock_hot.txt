@@ -21,3 +21,17 @@
 
 2.10 -3.0078934940539339 HF_ene: -2.7430535809740419 total_runtime:   61733.11 gradcal_time:      76.47 optimize_time:   61487.00   84 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -3.0078982747903318 err_FCI: 4.780736e-06 
 
+1.90 -3.0402515719283851 HF_ene: -2.8281699831125322 total_runtime:   54840.43 gradcal_time:      30.29 optimize_time:   54663.03   78 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -3.0402580363771139 err_FCI: 6.464449e-06 
+
+2.20 -2.9959497680552745 HF_ene: -2.7043373109365492 total_runtime:   45612.00 gradcal_time:      79.12 optimize_time:   45394.47   76 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -2.9959573864406863 err_FCI: 7.618385e-06 
+
+2.00 -3.0225093225932200 HF_ene: -2.7843558427475559 total_runtime:   61326.02 gradcal_time:     163.14 optimize_time:   61010.54   83 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -3.0225209369390322 err_FCI: 1.161435e-05 
+
+ ------------------------------ 
+2.30 -2.9862369314479809 HF_ene: -2.6682308661598824 total_runtime:   54742.55 gradcal_time:     327.82 optimize_time:   54255.33   78 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -2.9862433779194233 err_FCI: 6.446471e-06 
+
+2.40 -2.9783132031297193 HF_ene: -2.6347101878789765 total_runtime:   56669.32 gradcal_time:      59.06 optimize_time:   56450.70   82 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -2.9783215702313610 err_FCI: 8.367102e-06 
+
+2.50 -2.9717992182059794 HF_ene: -2.6037098097924218 total_runtime:   47849.41 gradcal_time:      40.00 optimize_time:   47665.18   79 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -2.9718047416518276 err_FCI: 5.523446e-06 
+
+ ------------------------------ 

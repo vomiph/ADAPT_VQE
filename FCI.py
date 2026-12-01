@@ -63,7 +63,6 @@ adapt_maxiter = params['maxiter']
 basis = params['basis']
 molecule = params['molecule']
 openshell = params['openshell']
-#n_orbital = params['n_orbital']
 spin = params['spin']
 
 mol = gto.Mole()
@@ -91,9 +90,6 @@ OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
 
 num_points = int(round((r_final - r_ini) / step)) + 1
 r_array = np.linspace(r_ini, r_final, num_points)
-
-#with open(OUTPUTPATH, "a") as f:
-#  f.write('\n')
   
 for r in r_array:
   start = time.time()
@@ -160,18 +156,9 @@ for r in r_array:
   robmp = UOBMP2_faster(myuhf).run()
   
   cas_lists = [list(active_space[0]), list(active_space[1])]
-  #Cact = cas.sort_mo(myuhf.mo_coeff, caslist_a, base=0)
-  #ca = cas.sort_mo(myuhf.mo_coeff[0], cas_lists[0], base=0)
-  #cb = cas.sort_mo(myuhf.mo_coeff[1], cas_lists[1], base=0)
-  #Cact = [ca, cb]
   mo_sorted = mcscf.sort_mo(cas, robmp.mo_coeff, caslist_a)
-  #Cact = mo_sorted[0]
-  
-  #h1a, ene_in_act = cas.get_h1cas(Cact)
-  #h2aa = ao2mo.restore(1, cas.get_h2cas(Cact), n_act[0])
 
   robact = UOBMP2_downfold(myuhf, nact=nact, nocc_act=num_particles)
-  
   robact.mo_coeff = mo_sorted
   robact.mo_energy = robmp.mo_energy
   robact.c0_tot = getattr(robmp, "c0_tot", None)

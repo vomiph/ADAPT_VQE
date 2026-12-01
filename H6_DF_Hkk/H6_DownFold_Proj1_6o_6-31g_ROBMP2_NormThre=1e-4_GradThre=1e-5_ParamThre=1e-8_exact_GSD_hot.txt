@@ -2,3 +2,5 @@
 
 1.00 -3.3089218867585117 HF_ene: -3.2632537593621116 total_runtime:   35330.70 gradcal_time:     186.40 optimize_time:   34933.04   90 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: exact_GSD_hot FCI_active: -3.3089228322028088 err_FCI: 9.454443e-07 
 
+1.10 -3.2861515908674179 HF_ene: -3.2287703816775393 total_runtime:  347203.95 gradcal_time:     265.70 optimize_time:  345391.93   86 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: exact_GSD_hot FCI_active: -3.2861524745693176 err_FCI: 8.837019e-07 
+
