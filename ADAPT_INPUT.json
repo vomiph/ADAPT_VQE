@@ -1,10 +1,10 @@
 {
     "BOND_LENGTH": {
-        "r_ini": 1.0,
-        "r_final": 2.4
+        "r_ini": 0.5,
+        "r_final": 3.0
     },
     "STEP": {
-        "step": 0.2
+        "step": 0.05
     },
     "THRESHOLD": {
         "theta_thresh": 0.00001,
@@ -18,10 +18,10 @@
         "maxiter": 200
     },
     "BASIS": {
-        "basis": "6-31g"
+        "basis": "ccpvdz"
     },
     "MOLECULE": {
-        "molecule": "H4",
+        "molecule": "H2O",
         "spin": 0
     },
     "NUM_of_ORBITALS": {
