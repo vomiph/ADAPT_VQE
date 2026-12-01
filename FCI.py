@@ -201,7 +201,7 @@ for r in r_array:
   elapsed_time = end - start
   
   with open(OUTPUTPATH, "a") as f:
-    f.write(f"{r:>10.2f} {e_dfold_fci:>10.16f} runtime: {elapsed_time:>20.4f}\n")
+    f.write(f"{r:>10.2f} {e_dfold_fci:>10.16f} runtime: {elapsed_time:>5.0f}\n")
    
 with open(OUTPUTPATH, "a") as f:
   f.write('\n ------------------------------ \n')
