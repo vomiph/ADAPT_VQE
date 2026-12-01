@@ -70,13 +70,21 @@ mol = gto.Mole()
 mol.basis = basis
 mol.spin = spin
 
+H2 = False
+H4 = False
+H6 = False
 H6ring = False
 H4lattice = False
-H6lattice = False 
+H6lattice = False
+LiH = False
+BeH2 = False
+N2 = False
+C2H2 = False
+H2O = False
 n_atoms = 0
 folder_name = ""
 
-n_atoms, folder_name, H6ring, H4lattice, H6lattice = minor.pick(molecule)
+n_atoms, folder_name, H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2, H2O = minor.pick(molecule)
 
 OUTPUTFILE = f'{molecule}_FCI_{basis}.txt'
 OUTPUTPATH = os.path.join(folder_name, OUTPUTFILE)
@@ -89,14 +97,38 @@ r_array = np.linspace(r_ini, r_final, num_points)
   
 for r in r_array:
   start = time.time()
-  if H6ring:
+  print(f"Bondlength r = {r:.2f} Angstrom")
+  start = time.time()
+  if H2:
+    mol.atom = [['H', (0, 0, 0)], ['H', (0, 0, r)]]
+  elif H4:
+    mol.atom = [['H', (0, 0, 0)], ['H', (0, 0, r)], ['H', (0, 0, 2*r)], ['H', (0, 0, 3*r)]]
+  elif H6:
+    mol.atom = [['H', (0, 0, 0)], ['H', (0, 0, r)], ['H', (0, 0, 2*r)], ['H', (0, 0, 3*r)], ['H', (0, 0, 4*r)], ['H', (0, 0, 5*r)]]
+  elif H6ring:
     mol.atom = [['H', (0, r*np.cos(k*2*np.pi/6), r*np.sin(k*2*np.pi/6))] for k in range(n_atoms)]
   elif H4lattice:
     mol.atom = [['H', (0.0, 0.0, 0.0)], ['H', (0.0, r, 0.0)], ['H', (r, 0.0, 0.0)], ['H', (r, r, 0.0)]]
   elif H6lattice:
     mol.atom = [['H', (0.0, 0.0, 0.0)], ['H', (0.0, r, 0.0)], ['H', (0, 2*r, 0.0)], ['H', (r, 0.0, 0.0)], ['H', (r, r, 0.0)], ['H', (r, 2*r, 0.0)]]
+  elif LiH:
+    mol.atom = [['Li', (0.0, 0.0, 0.0)], ['H', (0.0, r, 0.0)]]
+  elif N2:
+    mol.atom = [['N', (0.0, 0.0, 0.0)], ['N', (0.0, 0.0, r)]]
+  elif BeH2:
+    mol.atom = [['Be', (0.0, 0.0, 0.0)], ['H', (0.0, 0.0, r)], ['H', (0.0, 0.0, -r)]]
+  elif C2H2:
+    CH_bond = 1.06
+    mol.atom = [['C', (0.0, 0.0, -r)], ['C', (0.0, 0.0, r)], ['H', (0.0, 0.0, -r - CH_bond)], ['H', (0.0, 0.0, r + CH_bond)]]
+  elif H2O:
+    angle_deg = 104.5
+    half_angle_rad = np.radians(angle_deg / 2.0)
+    mol.atom = [
+      ['O', (0.0, 0.0, 0.0)],
+      ['H', (0.0,  r * np.sin(half_angle_rad), r * np.cos(half_angle_rad))],
+      ['H', (0.0, -r * np.sin(half_angle_rad), r * np.cos(half_angle_rad))]]
   else:
-    mol.atom = [['H', (0.0, 0.0, i * r)] for i in range(n_atoms)]
+    raise ValueError(f"Unsupported molecule: {molecule}")
   
   mol.build()
   n_orbital = mol.nao_nr() 
@@ -120,28 +152,7 @@ for r in r_array:
   num_orbitals = len(active_space)
   
   caslist = [caslist_a, caslist_b]
-  
-  print('NUMBER OF ACTIVE ORBITALS: ' + str(num_orbitals))
-  
   myuhf = scf.UHF(mol).run()
-  
-  #n_electrons = int(sum(myuhf.mo_occ[active_space]))
-  n_alphas = int(sum(myuhf.mo_occ[0][active_space[0]]))    
-  # Ngoac vuong dau tien tro den list spin alpha CUA TOAN BO ORBITAL trong basis (vi du nhu basis co 20 orbital thi no se to den list co 20 phan tu, moi phan tu la occupy number cua     spin alpha [1 1 1 1 1 0 0 0...], dau ngoac vuong thu 2 co muc dich la ghep cac index tu active space (vi du chon active space co 4 orbital chay tu orbital thu 2 den thu 6 thi no se ghep voi ngoac dau tien de loc ra xem trong active space co bao nhieu spin alpha, trong truong hop vi du nay la loc ra [1 1 1 1 0 0 ...]
-  n_betas = int(sum(myuhf.mo_occ[1][active_space[1]]))
-  
-  n_electrons = n_alphas + n_betas
-  
-  print('n_electrons = {n_electrons}')
-  
-  num_elec_a = (n_electrons + mol.spin) // 2 
-  num_elec_b = (n_electrons - mol.spin) // 2 
-  
-  nelec = (num_elec_a, num_elec_b)
-  
-  print('num_elec_a: '+str(num_elec_a))
-  print('num_elec_b: '+str(num_elec_b))
-  
   nalpha, nbeta = num_particles
   norb = n_act[0]
   
