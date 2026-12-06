@@ -1,13 +1,3 @@
-"""
-ADAPT-VQE thuần (không downfold, không OBMP2, không NO) với 3 tiêu chí chọn toán tử:
-  grad  : |g_k|                              (ADAPT chuẩn)
-  fock  : g_k^2 / (2 N_k * dE_k)  với dE_k lấy từ Fock RHF canonical (đường chéo)
-  exact : Hkk chính xác (oracle, chỉ để so sánh)
-
-Hamiltonian: CASCI trên orbital RHF canonical, active space chọn từ ADAPT_INPUT.json.
-Các thành phần chung với pipeline cũ: vqe_methods_hkk, hkk_selection, operator_pools,
-pyscf_helper, tVQE, minor_helper.
-"""
 import os
 import sys
 import json
@@ -32,8 +22,6 @@ import minor_helper as minor
 
 INPUTFILE = 'ADAPT_INPUT.json'
 
-
-# ============================== INPUT ==============================
 def load_parameters(inputfile):
     with open(inputfile, 'r') as f:
         data = json.load(f)
@@ -47,7 +35,7 @@ def load_parameters(inputfile):
 params = load_parameters(INPUTFILE)
 
 if params.get('openshell', False):
-    raise ValueError("Script này chỉ hỗ trợ closed-shell (openshell = false).")
+    raise ValueError("Only closed-shell supported (openshell = false).")
 
 r_ini, r_final, step = params['r_ini'], params['r_final'], params['step']
 adapt_thresh, gtol, ftol, xtol = params['adapt_thresh'], params['gtol'], params['ftol'], params['xtol']
@@ -57,12 +45,11 @@ n_orbital = params['n_orbital']
 ini_pyscf_dm = params['initial_pyscf_dm']
 pool_type = params.get('pool', 'GSD')
 
-# Chế độ chọn toán tử: lấy các mục true trong SELECTION
 selected_modes = [m for m in ('grad', 'fock', 'exact') if params.get(m, False)]
 if not selected_modes:
-    raise ValueError("Chưa chọn scheme nào: đặt grad/fock/exact = true trong SELECTION.")
+    raise ValueError("No scheme selected: set grad/fock/exact = true in SELECTION.")
 if 'fock' in selected_modes and pool_type != 'SD':
-    print("WARNING: scheme fock yêu cầu pool SD (occ->vir); bỏ qua fock.")
+    print("WARNING: scheme fock requires pool SD (occ->vir); skipping fock.")
     selected_modes = [m for m in selected_modes if m != 'fock']
 
 r_array = np.linspace(r_ini, r_final, int(round((r_final - r_ini) / step)) + 1)
@@ -73,7 +60,6 @@ n_atoms, _, H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2, H2O =
 
 
 def make_atoms(r):
-    """Hình học giống các file trước."""
     if H2:
         return [['H', (0, 0, 0)], ['H', (0, 0, r)]]
     if H4:
@@ -106,7 +92,6 @@ def make_atoms(r):
 
 
 def choose_active(mol, myrhf):
-    """Active space: full_space > caslist > nact > n_orbital (cùng thứ tự với bản Hkk_NO)."""
     nmo = mol.nao_nr()
     if params.get('full_space', False):
         caslist = list(range(1, nmo + 1))
@@ -116,7 +101,7 @@ def choose_active(mol, myrhf):
         nact = int(params.get('nact') or n_orbital)
         caslist = list(range(1, nact + 1))
     if max(caslist) > nmo or min(caslist) < 1:
-        raise ValueError(f"caslist {caslist} nằm ngoài [1, {nmo}]")
+        raise ValueError(f"caslist {caslist} lies outside [1, {nmo}]")
     return caslist, nmo
 
 
@@ -124,8 +109,6 @@ def closed_shell_nelec(myrhf, active_space):
     n_el = int(sum(myrhf.mo_occ[active_space]))
     return n_el // 2, n_el // 2
 
-
-# ============================== MAIN ==============================
 for r in r_array:
     print(f"\n==================== Bondlength: {r:.4f} ====================")
     t0 = time.time()
@@ -147,7 +130,6 @@ for r in r_array:
     nelec_a, nelec_b = closed_shell_nelec(myrhf, active_space)
     print(f"nmo = {nmo} | nact = {nact} | caslist = {caslist} | nelec_active = ({nelec_a},{nelec_b})")
 
-    # ---- Hamiltonian active trên orbital RHF canonical (không OBDF) ----
     cas = mcscf.CASCI(myrhf, nact, (nelec_a, nelec_b))
     Cact = cas.sort_mo(active_space, base=0)
     h1, ecore = cas.get_h1eff(Cact)
@@ -161,7 +143,7 @@ for r in r_array:
     hf_ene = ecore + hf_act
     print(f"E_HF (Hamiltonian active) = {hf_ene:.10f} | E_HF (RHF) = {myrhf.e_tot:.10f}")
     if abs(hf_ene - myrhf.e_tot) > 1e-6:
-        print("WARNING: E_HF không khớp RHF; kiểm tra quy ước h2 (chemist/physicist) của pyscf_helper.")
+        print("WARNING: E_HF does not match RHF; check the convention of h2 (chemist/physicist) in pyscf_helper.")
 
     fermi_ham = sq_ham.export_FermionOperator()
     hamiltonian = openfermion.get_sparse_operator(fermi_ham)
@@ -177,11 +159,9 @@ for r in r_array:
     fermi_ham += FermionOperator((), ecore)
     s2 = vqe_methods_hkk.Make_S2(nact)
 
-    # ---- Năng lượng orbital canonical cho tiêu chí fock ----
     eps_act = np.asarray(myrhf.mo_energy)[active_space]
-    spin_energies = np.repeat(eps_act, 2)          # thứ tự spin-orbital 0a,0b,1a,1b,...
+    spin_energies = np.repeat(eps_act, 2)   
 
-    # ---- Pool ----
     pool = operator_pools.singlet_SD() if pool_type == 'SD' else operator_pools.singlet_GSD()
     pool.init(nact, nelec_a, nelec_b, nact - nelec_a, nact - nelec_b)
 
