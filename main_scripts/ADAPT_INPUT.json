@@ -1,0 +1,61 @@
+{
+    "BOND_LENGTH": {
+        "r_ini": 2.1,
+        "r_final": 2.5
+    },
+    "STEP": {
+        "step": 0.1
+    },
+    "THRESHOLD": {
+        "theta_thresh": 0.00001,
+        "adapt_thresh": 0.0001,
+        "param_thresh": 0.00000001,
+        "gtol": 0.00001,
+        "ftol": 0.000000001,
+        "xtol": 0.00001
+    },
+    "ADAPT_MAXITER": {
+        "maxiter": 200
+    },
+    "BASIS": {
+        "basis": "6-31g"
+    },
+    "MOLECULE": {
+        "molecule": "H6",
+        "spin": 0
+    },
+    "NUM_of_ORBITALS": {
+        "n_orbital": 6
+    },
+    "OPENSHELL": {
+        "openshell": false
+    },
+    "PYSCF": {
+        "initial_pyscf_dm": "sad"
+    },
+
+    "ORBITAL": {
+        "orbital": "obmp2"
+    },
+
+    "SELECTION": {
+        "grad": false,
+        "proj1": true,
+        "fock": false,
+        "exact": false,
+        "pool": "GSD",
+        "hot_start": true,
+        "energy_source": "active_fock",
+        "proj1_energy_source": "obmp2",
+        "diag": true
+    },
+
+    "ACTIVE_SPACE": {
+        "nact": 6,
+        "caslist": null,
+        "full_space": true,
+        "act_occ": [2, 3, 4],
+        "act_vir": [5, 6, 14],
+        "inspect_only": false
+    }
+}
