@@ -343,7 +343,7 @@ def adapt_vqe(hamiltonian_op, pool, reference_ket,
             print(" %4i %12.8f %s" %(si, parameters[si], opstring) )
     gradcal_totaltime = sum(gradcal_time)
     optimize_totaltime = sum(optimize_time)
-    return trial_model.curr_energy, curr_state, parameters, n_iter_final, gradcal_totaltime, optimize_totaltime
+    return trial_model.curr_energy, curr_state, parameters, n_iter_final, gradcal_totaltime, optimize_totaltime, opt_result.nfev, getattr(opt_result, 'njev', 0), opt_result.nit
 
 # }}}
 

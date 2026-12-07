@@ -1,0 +1,3 @@
+
+1.50 -3.1902363134715395 reference_ene: -3.0465105672998489 total_runtime:   38628.88 gradcal_time:      27.82 optimize_time:   38471.30 n_ite: 104 nfev: 107 njev: 107 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -3.1902555769421368 err_FCI: 1.926347e-05 
+

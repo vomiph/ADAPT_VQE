@@ -358,7 +358,7 @@ for r in r_array:
   adapt_conver= 'norm'
   random.seed(10)
   #vqe_methods.max_memory = 10000
-  [e,v,params,n_iter_final, gradcal_totaltime, optimize_totaltime] = vqe_methods.adapt_vqe(fermi_ham, pool, reference_ket, adapt_conver, adapt_thresh, 
+  [e,v,params,n_iter_final, gradcal_totaltime, optimize_totaltime, nfev, njev, nit] = vqe_methods.adapt_vqe(fermi_ham, pool, reference_ket, adapt_conver, adapt_thresh, 
                                        gtol, ftol, xtol, adapt_maxiter,
                                       psi4_filename   = "psi4_%12.12f"%random.random())
   
@@ -369,7 +369,7 @@ for r in r_array:
   end = time.time()
   elapsed_time = end - start
   with open(OUTPUTPATH, "a") as f:
-    f.write(f"{r:>4.2f} {e:>10.16f} ref_ene: {hf_ene:>10.16f} total_runtime: {elapsed_time:>10.2f} gradcal_time: {gradcal_totaltime:>10.2f} optimize_time: {optimize_totaltime:>10.2f} {n_iter_final + 1:4d} TotalNorm_threshold: 1e{math.log10(adapt_thresh):.0f} gtol: 1e{math.log10(gtol):.0f} \n")
+    f.write(f"{r:>4.2f} {e:>10.16f} ref_ene: {hf_ene:>10.16f} total_runtime: {elapsed_time:>10.2f} gradcal_time: {gradcal_totaltime:>10.2f} optimize_time: {optimize_totaltime:>10.2f} n_ite: {nit} nfev: {nfev} njev: {njev} TotalNorm_threshold: 1e{math.log10(adapt_thresh):.0f} gtol: 1e{math.log10(gtol):.0f} \n")
   
 with open(OUTPUTPATH, "a") as f:
   f.write('\n ------------------------------ \n')

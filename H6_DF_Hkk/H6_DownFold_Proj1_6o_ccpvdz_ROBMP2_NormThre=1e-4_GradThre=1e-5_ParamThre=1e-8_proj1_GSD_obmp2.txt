@@ -1,0 +1,4 @@
+
+1.50 -3.1676662504697028 Reference_ene: -3.0683703937949058 total_runtime:   25586.72 gradcal_time:      22.29 optimize_time:   25402.44 n_ite: 36 nfev: 37 njev: 37 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: proj1_GSD_obmp2 FCI_active: -3.1676674551861206 err_FCI: 1.204716e-06 
+
+

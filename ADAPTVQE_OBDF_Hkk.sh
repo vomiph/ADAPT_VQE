@@ -1,21 +1,21 @@
 #!/bin/bash
 
-#SBATCH --job-name=H6_6-31g ### Job name
-#SBATCH --output=/data/vmphuoc/VQE/H6_DF_Hkk/DF_H6_6-31g_r10_20_norm1e-4_grad1e-5_output.out          ### Standard output file
-#SBATCH --output=/data/vmphuoc/VQE/H6_DF_Hkk/DF_H6_6-31g_r10_20_norm1e-4_grad1e-5_error.err             ### Standard error file
+#SBATCH --job-name=H4_ccpvdz_15_30 ### Job name
+#SBATCH --output=/data/vmphuoc/VQE/H4_DF_Hkk/DF_Hkk_H4_ccpvdz_r15_30_output.out          ### Standard output file
+#SBATCH --output=/data/vmphuoc/VQE/H4_DF_Hkk/DF_Hkk_H4_ccpvdz_r15_30_error.err             ### Standard error file
 #SBATCH --partition=normal             ### queue
 #SBATCH --nodes=1                     ### Number of nodes
 #SBATCH --ntasks=1                    ### Number of tasks per node 
-#SBATCH --cpus-per-task=3            ### Number of CPU cores per task
+#SBATCH --cpus-per-task=2            ### Number of CPU cores per task
 #SBATCH --mem-per-cpu=3000
 
 start=$(date +%s)
 # input-file/code trong du?ng d?n /home
 INPUT_FILE="/home/vmphuoc/VQE/ADAPTVQE_OBDF_Hkk.py"
 # Ghi output tr?c ti?p ra /data
-OUTPUT_DIR="/data/vmphuoc/VQE/H6_DF_Hkk/$SLURM_JOB_ID"
+OUTPUT_DIR="/data/vmphuoc/VQE/H4_DF_Hkk/$SLURM_JOB_ID"
 mkdir -p $OUTPUT_DIR
-OUTPUT_FILE="$OUTPUT_DIR/DF_H6_6-31g_r10_20_norm1e-4_grad1e-5_result.txt"
+OUTPUT_FILE="$OUTPUT_DIR/DF_Hkk_H4_ccpvdz_r15_30_result.txt"
 
 # ====================================================================#
 # LUU �: 2 D�NG COMMAND N�Y L� B?T BU?C PH?I C� TRONG FILE SUBMIT JOB

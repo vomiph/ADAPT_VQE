@@ -512,13 +512,13 @@ for r in r_array:
       try:
           if select_mode == 'proj1':
               import vqe_methods_proj1            # baseline cu (chi import khi can)
-              [e, v, params_opt, n_iter_final, gradcal_totaltime, optimize_totaltime] = vqe_methods_proj1.adapt_vqe(
+              [e, v, params_opt, n_iter_final, gradcal_totaltime, optimize_totaltime, nfev, njev, nit] = vqe_methods_proj1.adapt_vqe(
                   fermi_ham, pool, reference_ket, adapt_conver, adapt_thresh,
                   gtol, ftol, xtol, adapt_maxiter,
                   psi4_filename=psi4_name,
                   spin_energies=spin_energies)
           else:
-              [e, v, params_opt, n_iter_final, gradcal_totaltime, optimize_totaltime] = vqe_methods_hkk.adapt_vqe(
+              [e, v, params_opt, n_iter_final, gradcal_totaltime, optimize_totaltime, nfev, njev, nit] = vqe_methods_hkk.adapt_vqe(
                   fermi_ham, pool, reference_ket, adapt_conver, adapt_thresh,
                   gtol, ftol, xtol, adapt_maxiter,
                   psi4_filename=psi4_name,
@@ -539,7 +539,7 @@ for r in r_array:
 
       elapsed_time = t_setup + (time.time() - t_mode0)
       with open(OUTPUTPATH, "a") as f:
-          f.write(f"{r:>4.2f} {e:>10.16f} HF_ene: {hf_ene:>10.16f} total_runtime: {elapsed_time:>10.2f} gradcal_time: {gradcal_totaltime:>10.2f} optimize_time: {optimize_totaltime:>10.2f} {n_iter_final + 1:4d} TotalNorm_threshold: 1e{math.log10(adapt_thresh):.0f} gtol: 1e{math.log10(gtol):.0f}  ftol: 1e{math.log10(ftol):.0f}  xtol: 1e{math.log10(xtol):.0f} "
+          f.write(f"{r:>4.2f} {e:>10.16f} Reference_ene: {hf_ene:>10.16f} total_runtime: {elapsed_time:>10.2f} gradcal_time: {gradcal_totaltime:>10.2f} optimize_time: {optimize_totaltime:>10.2f} n_ite: {nit} nfev: {nfev} njev: {njev} TotalNorm_threshold: 1e{math.log10(adapt_thresh):.0f} gtol: 1e{math.log10(gtol):.0f}  ftol: 1e{math.log10(ftol):.0f}  xtol: 1e{math.log10(xtol):.0f} "
                   f"mode: {tag} FCI_active: {e_fci_active:>10.16f} err_FCI: {err_fci:.6e} \n")
 
 for _path in written_paths:
