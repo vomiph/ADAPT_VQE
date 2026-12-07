@@ -28,3 +28,4 @@
   27 chosen=    1 best_exact=    1 rho(|g|,exact)= 0.9976 rho(mode,exact)= 0.9997
   28 chosen=    3 best_exact=    3 rho(|g|,exact)= 0.9981 rho(mode,exact)= 0.9995
   29 chosen=   36 best_exact=   36 rho(|g|,exact)= 0.9967 rho(mode,exact)= 0.9994
+  30 chosen=    3 best_exact=    3 rho(|g|,exact)= 0.9983 rho(mode,exact)= 0.9997
