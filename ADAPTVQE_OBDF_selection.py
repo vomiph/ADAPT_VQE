@@ -13,8 +13,8 @@ from pyscf.tools import molden
 #from pyscf.fci import direct_uhf, direct_spin1, sci_uhf
 import sys
 sys.path.append('/home/vmphuoc/pyCMF/src/')
-from pycmf.OBMP import OBMP2
-from pycmf.OBDF import OBMP2_downfold
+from pyCMF.OBMP import OBMP2
+from pyCMF.OBDF import OBMP2_downfold
 import scipy
 import scipy.linalg
 import vqe_methods
