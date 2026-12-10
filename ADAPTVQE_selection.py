@@ -10,6 +10,7 @@ from pyscf import gto, scf, mcscf, fci, ao2mo, lo, cc
 from pyscf.cc import ccsd
 from pyscf.tools import molden
 #from pyscf.mp import UOBMP2_faster, UOBMP2_downfold, OBMP2_faster, obmp2_faster
+import pycmf
 from pycmf.OBMP import OBMP2
 from pycmf.OBDF import obmp2_downfold
 #from pyscf.fci import direct_uhf, direct_spin1, sci_uhf

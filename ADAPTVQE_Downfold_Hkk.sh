@@ -1,12 +1,12 @@
 #!/bin/bash
 
-#SBATCH --job-name=H2O_Hkk_actF_15_30_ccpvdz ### Job name
-#SBATCH --output=/data/vmphuoc/VQE/H2O_DF_Hkk/DF_H2O_actF_ccpvdz_r15_30_hotstart_output.out          ### Standard output file
-#SBATCH --output=/data/vmphuoc/VQE/H2O_DF_Hkk/DF_H2O_actF_ccpvdz_r15_30_hotstart_error.err             ### Standard error file
+#SBATCH --job-name=H2O_Hkk_15_30_6-31g ### Job name
+#SBATCH --output=/data/vmphuoc/VQE/H2O_DF_Hkk/DF_Hkk_H2O_6-31g_r15_30_hotstart_output.out          ### Standard output file
+#SBATCH --output=/data/vmphuoc/VQE/H2O_DF_Hkk/DF_Hkk_H2O_6-31g_r15_30_hotstart_error.err             ### Standard error file
 #SBATCH --partition=normal             ### queue
 #SBATCH --nodes=1                     ### Number of nodes
 #SBATCH --ntasks=1                    ### Number of tasks per node 
-#SBATCH --cpus-per-task=5            ### Number of CPU cores per task
+#SBATCH --cpus-per-task=4            ### Number of CPU cores per task
 #SBATCH --mem-per-cpu=4000
 
 start=$(date +%s)
@@ -15,7 +15,7 @@ INPUT_FILE="/home/vmphuoc/VQE/ADAPTVQE_Downfold_Hkk.py"
 # Ghi output tr?c ti?p ra /data
 OUTPUT_DIR="/data/vmphuoc/VQE/H2O_DF_Hkk/$SLURM_JOB_ID"
 mkdir -p $OUTPUT_DIR
-OUTPUT_FILE="$OUTPUT_DIR/DF_H2O_actF_ccpvdz_r15_30_hotstart_result.txt"
+OUTPUT_FILE="$OUTPUT_DIR/DF_Hkk_H2O_6-31g_r15_30_hotstart_result.txt"
 
 # ====================================================================#
 # LUU Ý: 2 DÒNG COMMAND NÀY LÀ B?T BU?C PH?I CÓ TRONG FILE SUBMIT JOB

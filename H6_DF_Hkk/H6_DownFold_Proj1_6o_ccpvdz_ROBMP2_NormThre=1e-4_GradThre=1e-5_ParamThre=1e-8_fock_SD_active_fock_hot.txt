@@ -1,1 +1,15 @@
 
+1.50 -3.1676561325031547 Reference_ene: -3.0683703937949072 total_runtime:   31110.87 gradcal_time:      25.93 optimize_time:   30970.60 n_ite: 87 nfev: 89 njev: 89 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -3.1676674551861121 err_FCI: 1.132268e-05 
+
+1.60 -3.1319339084028983 Reference_ene: -3.0144794748849959 total_runtime:   33805.68 gradcal_time:      26.75 optimize_time:   33653.32 n_ite: 33 nfev: 35 njev: 35 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -3.1319654363607361 err_FCI: 3.152796e-05 
+
+1.70 -3.0998297006697060 Reference_ene: -2.9628505589291665 total_runtime:   37101.32 gradcal_time:      27.28 optimize_time:   36949.83 n_ite: 103 nfev: 105 njev: 105 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -3.0998406169282839 err_FCI: 1.091626e-05 
+
+1.80 -3.0717024905861927 Reference_ene: -2.9139020186819571 total_runtime:   37855.57 gradcal_time:      28.87 optimize_time:   37693.01 n_ite: 76 nfev: 78 njev: 78 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -3.0717140831634606 err_FCI: 1.159258e-05 
+
+1.90 -3.0476313654562275 Reference_ene: -2.8678425169963204 total_runtime:   46495.69 gradcal_time:      30.30 optimize_time:   46315.02 n_ite: 96 nfev: 97 njev: 97 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -3.0476460400626997 err_FCI: 1.467461e-05 
+
+2.00 -3.0274128456525875 Reference_ene: -2.8247480122635555 total_runtime:   46937.30 gradcal_time:      29.74 optimize_time:   46757.77 n_ite: 86 nfev: 87 njev: 87 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -3.0274308577825111 err_FCI: 1.801213e-05 
+
+2.10 -3.0106782224834512 Reference_ene: -2.7846102751382857 total_runtime:   42408.75 gradcal_time:      27.10 optimize_time:   42248.28 n_ite: 80 nfev: 81 njev: 81 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -3.0106899371464597 err_FCI: 1.171466e-05 
+

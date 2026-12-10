@@ -29,3 +29,6 @@
 
 2.90 -75.8224700947107948 reference_ene: -75.5679400487191515 total_runtime:    7022.29 gradcal_time:      11.93 optimize_time:    6970.35 n_ite: 47 nfev: 48 njev: 48 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.8224728845259790 err_FCI: 2.789815e-06 
 
+3.00 -75.8188931023374835 reference_ene: -75.5610379037984927 total_runtime:    5590.77 gradcal_time:      12.90 optimize_time:    5535.70 n_ite: 15 nfev: 19 njev: 19 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.8188943897452532 err_FCI: 1.287408e-06 
+
+ ------------------------------ 

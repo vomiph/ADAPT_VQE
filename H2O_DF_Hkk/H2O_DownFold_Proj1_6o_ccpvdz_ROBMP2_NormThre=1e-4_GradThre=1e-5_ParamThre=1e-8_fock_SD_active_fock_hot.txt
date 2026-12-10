@@ -1,0 +1,34 @@
+
+1.50 -76.0561580086310869 Reference_ene: -75.9870474321302254 total_runtime:    2498.27 gradcal_time:      13.42 optimize_time:    2451.15 n_ite: 33 nfev: 34 njev: 34 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -76.0561748319358628 err_FCI: 1.682330e-05 
+
+1.60 -76.0226940818321992 Reference_ene: -75.9363862850059945 total_runtime:    2099.58 gradcal_time:      12.29 optimize_time:    2055.47 n_ite: 59 nfev: 61 njev: 61 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -76.0227096135548379 err_FCI: 1.553172e-05 
+
+1.70 -75.9929958379309340 Reference_ene: -75.8891508158906873 total_runtime:    2192.60 gradcal_time:      12.52 optimize_time:    2146.99 n_ite: 34 nfev: 37 njev: 37 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.9930159582842748 err_FCI: 2.012035e-05 
+
+1.80 -75.9670330149513973 Reference_ene: -75.8456141506331107 total_runtime:    1714.72 gradcal_time:      11.76 optimize_time:    1672.07 n_ite: 27 nfev: 28 njev: 28 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.9670610051887252 err_FCI: 2.799024e-05 
+
+1.90 -75.9446261684202568 Reference_ene: -75.8057634528075539 total_runtime:    2967.29 gradcal_time:      13.15 optimize_time:    2918.83 n_ite: 62 nfev: 64 njev: 64 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.9446349788222648 err_FCI: 8.810402e-06 
+
+2.00 -75.9254146361082718 Reference_ene: -75.7694378485663549 total_runtime:    2819.76 gradcal_time:      12.04 optimize_time:    2776.46 n_ite: 72 nfev: 73 njev: 73 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.9254437897164820 err_FCI: 2.915361e-05 
+
+2.10 -75.9091299773063639 Reference_ene: -75.7364014360960027 total_runtime:    4160.92 gradcal_time:      14.31 optimize_time:    4106.34 n_ite: 47 nfev: 49 njev: 49 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.9091517325149994 err_FCI: 2.175521e-05 
+
+2.20 -75.8953786458781252 Reference_ene: -75.7063860981003955 total_runtime:    2133.65 gradcal_time:      12.18 optimize_time:    2088.88 n_ite: 18 nfev: 21 njev: 21 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.8953975256829523 err_FCI: 1.887980e-05 
+
+2.30 -75.8837512990589147 Reference_ene: -75.6791265049911459 total_runtime:    1311.70 gradcal_time:      11.14 optimize_time:    1270.84 n_ite: 29 nfev: 31 njev: 31 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.8838033857873313 err_FCI: 5.208673e-05 
+
+2.40 -75.8739128945501307 Reference_ene: -75.6543786895103523 total_runtime:    1172.58 gradcal_time:      11.09 optimize_time:    1132.45 n_ite: 30 nfev: 32 njev: 32 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.8739965393021407 err_FCI: 8.364475e-05 
+
+2.50 -75.8656159694624534 Reference_ene: -75.6319300802011867 total_runtime:    4118.24 gradcal_time:      14.26 optimize_time:    4064.92 n_ite: 39 nfev: 41 njev: 41 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.8656311249175559 err_FCI: 1.515546e-05 
+
+2.60 -75.8583949437396683 Reference_ene: -75.6115942556678817 total_runtime:    5323.44 gradcal_time:      14.54 optimize_time:    5267.93 n_ite: 102 nfev: 105 njev: 105 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.8584102785522560 err_FCI: 1.533481e-05 
+
+2.70 -75.7893059020408657 Reference_ene: -75.5521136508096021 total_runtime:     467.42 gradcal_time:       8.66 optimize_time:     436.03 n_ite: 7 nfev: 11 njev: 11 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.7893121281796454 err_FCI: 6.226139e-06 
+
+2.80 -75.7901251374726854 Reference_ene: -75.5511382110650942 total_runtime:     461.94 gradcal_time:       8.19 optimize_time:     432.57 n_ite: 60 nfev: 62 njev: 62 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.7901305217229151 err_FCI: 5.384250e-06 
+
+2.90 -75.7963660200784659 Reference_ene: -75.5886928111796834 total_runtime:    7027.27 gradcal_time:      14.43 optimize_time:    6966.43 n_ite: 77 nfev: 78 njev: 78 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.7963692706471193 err_FCI: 3.250569e-06 
+
+3.00 -75.7906387238399759 Reference_ene: -75.5835852472817891 total_runtime:    9134.30 gradcal_time:      15.26 optimize_time:    9069.88 n_ite: 155 nfev: 157 njev: 157 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: fock_SD_active_fock_hot FCI_active: -75.7906416379366021 err_FCI: 2.914097e-06 
+
+ ------------------------------ 

@@ -18,10 +18,10 @@
         "maxiter": 200
     },
     "BASIS": {
-        "basis": "ccpvdz"
+        "basis": "6-31g"
     },
     "MOLECULE": {
-        "molecule": "H2O",
+        "molecule": "H6",
         "spin": 0
     },
     "NUM_of_ORBITALS": {
@@ -39,11 +39,11 @@
     },
 
     "SELECTION": {
-        "grad": false,
+        "grad": true,
         "proj1": false,
-        "fock": true,
+        "fock": false,
         "exact": false,
-        "pool": "GSD",
+        "pool": "SD",
         "hot_start": true,
         "energy_source": "active_fock",
         "proj1_energy_source": "obmp2",

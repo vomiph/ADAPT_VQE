@@ -12,9 +12,9 @@ from pyscf.tools import molden
 #from pyscf.mp import UOBMP2_faster, UOBMP2_downfold, OBMP2_faster, obmp2_faster, ROBMP2_downfold
 #from pyscf.fci import direct_uhf, direct_spin1, sci_uhf
 import sys
-sys.path.append('/home/vmphuoc/pyCMF/src/')
-from pyCMF.OBMP import OBMP2
-from pyCMF.OBDF import OBMP2_downfold
+sys.path.insert(0, '/home/vmphuoc/pyCMF/src/')
+from pycmf.OBMP import OBMP2
+from pycmf.OBDF import OBMP2_downfold
 import scipy
 import scipy.linalg
 import vqe_methods
@@ -225,7 +225,7 @@ for r in r_array:
   mol.build()
   
   OUTPUTFILE, OUTPUTPATH = tenfile(folder_name, H2, H4, H6, H6ring, H4lattice, H6lattice, LiH, N2, BeH2, C2H2)
-  _tag = select_mode + (f'_{energy_source}' if select_mode == 'fock' else '') + f'_{pool_type}'
+  _tag = select_mode + f'_{pool_type}' + (f'_{energy_source}' if select_mode == 'fock' else '')
   OUTPUTPATH = OUTPUTPATH.replace('.txt', f'_{_tag}.txt')
   with open(OUTPUTPATH, "a") as f:
     f.write('\n')

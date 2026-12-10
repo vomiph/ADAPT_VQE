@@ -1,0 +1,9 @@
+
+1.50 -75.9770819632614263 Reference_ene: -75.8919281681831563 total_runtime:    2162.48 gradcal_time:       9.87 optimize_time:    2084.73 n_ite: 39 nfev: 40 njev: 40 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: proj1_GSD_obmp2 FCI_active: -75.9770835826088415 err_FCI: 1.619347e-06 
+
+1.60 -75.9488863273775081 Reference_ene: -75.8457783255244493 total_runtime:    2340.96 gradcal_time:       9.39 optimize_time:    2264.43 n_ite: 23 nfev: 25 njev: 25 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: proj1_GSD_obmp2 FCI_active: -75.9488871347897430 err_FCI: 8.074122e-07 
+
+1.70 -75.9235700096549238 Reference_ene: -75.8023475528913764 total_runtime:    2520.12 gradcal_time:      10.20 optimize_time:    2436.77 n_ite: 17 nfev: 19 njev: 19 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: proj1_GSD_obmp2 FCI_active: -75.9235703705679157 err_FCI: 3.609130e-07 
+
+1.80 -75.9011687247614191 Reference_ene: -75.7619482805955471 total_runtime:    3733.68 gradcal_time:      11.38 optimize_time:    3645.01 n_ite: 35 nfev: 37 njev: 37 TotalNorm_threshold: 1e-4 gtol: 1e-5  ftol: 1e-9  xtol: 1e-5 mode: proj1_GSD_obmp2 FCI_active: -75.9011700649972170 err_FCI: 1.340236e-06 
+
